@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>10-Más allá del código: Cómo personalizar a Hermes con Skills de lenguaje natural</title>
+    <style>
+body.nblm-export-document {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(255, 225, 129, 0.35), transparent 34%),
+    linear-gradient(180deg, #f8f4eb 0%, #eef3fb 100%);
+  color: #162137;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.nblm-export-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 42px 56px;
+}
+
+.nblm-export-shell__header {
+  background: linear-gradient(135deg, #fff7da 0%, #fff3cb 42%, #e9f0ff 100%);
+  border: 1px solid #e4d08d;
+  border-radius: 28px;
+  padding: 30px 32px;
+  margin-bottom: 22px;
+  box-shadow: 0 18px 46px rgba(16, 32, 61, 0.08);
+}
+
+.nblm-export-shell__eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 221, 0, 0.18);
+  color: #7a5200;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-shell__header h1 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+.nblm-export-shell__subtitle,
+.nblm-export-shell__meta {
+  color: #4b5b76;
+  font-size: 14px;
+}
+
+.nblm-export-shell__meta {
+  margin-top: 8px;
+}
+
+.nblm-export-content {
+  display: grid;
+  gap: 18px;
+}
+
+.nblm-export-overview-card,
+.nblm-export-section-card,
+.nblm-export-summary-card,
+.nblm-export-note-card,
+.nblm-export-message {
+  background: #ffffff;
+  border: 1px solid #dde4ef;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(16, 32, 61, 0.07);
+}
+
+.nblm-export-overview-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+  gap: 22px;
+  padding: 24px;
+}
+
+.nblm-export-overview-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #eef3ff;
+  color: #294f86;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-overview-text {
+  margin: 0 0 18px;
+  color: #41516c;
+  font-size: 15px;
+}
+
+.nblm-export-anchor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.nblm-export-anchor,
+.nblm-export-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nblm-export-anchor {
+  background: #f2f5fb;
+  color: #31537d;
+}
+
+.nblm-export-link-btn {
+  background: #173662;
+  color: #ffffff;
+  width: fit-content;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.nblm-export-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nblm-export-metric-card {
+  min-height: 104px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fbfdff 0%, #eef4ff 100%);
+  border: 1px solid #dbe5f2;
+}
+
+.nblm-export-metric-card__value {
+  margin-bottom: 8px;
+  color: #173662;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nblm-export-metric-card__label {
+  color: #52627b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nblm-export-summary-card {
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.nblm-export-summary-card header {
+  padding: 14px 18px;
+  background: #d8e9ff;
+  color: #20426c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-summary-card__body {
+  padding: 18px 20px 20px;
+}
+
+.nblm-export-section-card {
+  padding: 22px;
+}
+
+.nblm-export-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.nblm-export-section-head h2 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.nblm-export-section-head p {
+  margin: 0;
+  color: #53637c;
+}
+
+.nblm-export-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #21426b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nblm-export-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.nblm-export-mini-card {
+  min-width: 0;
+  padding: 16px 16px 18px;
+  border-radius: 18px;
+  background: #f9fbff;
+  border: 1px solid #dde7f4;
+}
+
+.nblm-export-mini-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.nblm-export-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #28496f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nblm-export-pill.is-active {
+  background: #e6f4ea;
+  color: #19683a;
+}
+
+.nblm-export-pill.is-muted {
+  background: #eef2f7;
+  color: #5c697b;
+}
+
+.nblm-export-mini-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.nblm-export-mini-card p {
+  margin: 10px 0 0;
+  color: #5b6981;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.nblm-export-empty-state {
+  padding: 18px;
+  border-radius: 18px;
+  background: #f5f7fb;
+  color: #5b6981;
+  border: 1px dashed #ccd8e7;
+}
+
+.nblm-export-conversation-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.nblm-export-message {
+  padding: 18px 20px 20px;
+}
+
+.nblm-export-message__header {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-message.is-user .nblm-export-message__header {
+  color: #0d652d;
+}
+
+.nblm-export-message.is-assistant .nblm-export-message__header {
+  color: #355b8c;
+}
+
+.nblm-export-date-separator {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.nblm-export-date-separator span {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #516073;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nblm-export-note-card {
+  overflow: hidden;
+}
+
+.nblm-export-note-card__header {
+  padding: 16px 20px 0;
+}
+
+.nblm-export-note-card__header h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+}
+
+.nblm-export-note-card__body {
+  padding: 16px 20px 22px;
+}
+
+.nblm-export-document p,
+.nblm-export-document li {
+  line-height: 1.7;
+}
+
+.nblm-export-document ul,
+.nblm-export-document ol {
+  padding-left: 24px;
+}
+
+.nblm-export-document table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nblm-export-document th,
+.nblm-export-document td {
+  border: 1px solid #d6deea;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.nblm-export-document th {
+  background: #f2f6fc;
+  color: #173662;
+}
+
+.nblm-export-document img {
+  max-width: 100%;
+}
+
+.nblm-export-document labs-tailwind-doc-viewer,
+.nblm-export-document element-list-renderer,
+.nblm-export-document labs-tailwind-structural-element-view-v2,
+.nblm-export-document report-viewer,
+.nblm-export-document table-viewer {
+  display: block;
+}
+
+.nblm-export-document .paragraph {
+  margin: 0 0 16px;
+  color: #273852;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.nblm-export-document .table-paragraph {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nblm-export-document .paragraph.heading1 {
+  margin: 0 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #10213a;
+}
+
+.nblm-export-document .paragraph.heading2,
+.nblm-export-document .paragraph.heading3 {
+  margin: 28px 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #173662;
+}
+
+.nblm-export-document .paragraph.blockquote {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border-left: 4px solid #d4a63f;
+  border-radius: 14px;
+  background: #fff8e7;
+  color: #654f18;
+  font-style: italic;
+}
+
+.nblm-export-document li.paragraph {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 860px) {
+  .nblm-export-shell {
+    padding: 22px 18px 34px;
+  }
+
+  .nblm-export-overview-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nblm-export-metric-grid,
+  .nblm-export-list-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nblm-export-section-head {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body class="nblm-export-document">
+    <main class="nblm-export-shell">
+        <header class="nblm-export-shell__header">
+            <div class="nblm-export-shell__eyebrow">NBLM Toolkit for NotebookLM</div>
+            <h1>10-Más allá del código: Cómo personalizar a Hermes con Skills de lenguaje natural</h1>
+            <div class="nblm-export-shell__subtitle">Basado en 1 fuente</div>
+            <div class="nblm-export-shell__meta">Exportado el 4/14/2026, 12:01:04 AM</div>
+        </header>
+        
+        <section class="nblm-export-summary-card" id="summary">
+            <header>
+                <span>Resumen</span>
+            </header>
+            <div class="nblm-export-summary-card__body"><p>Exportado desde el visor de artefactos abierto actualmente en NotebookLM.</p><p><strong>Basado en 1 fuente</strong></p><p>Cuaderno: Hermes Agent: Guía Completa de Ingeniería de Harness Automatizada</p></div>
+        </section>
+        <section class="nblm-export-content">
+            <labs-tailwind-doc-viewer class="ng-star-inserted"><element-list-renderer class="ng-star-inserted"><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading1 ng-star-inserted" role="heading" aria-level="1"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Más allá del código: Cómo personalizar a Hermes con Skills de lenguaje natural</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">A menudo, la frustración de trabajar con agentes de IA genéricos radica en su incapacidad para seguir reglas específicas de nuestro flujo de trabajo sin recordatorios constantes. Hermes rompe esta barrera permitiéndote "enseñar trucos nuevos" de una manera revolucionaria: sin escribir una sola línea de código tradicional. Imagina un asistente que no solo entiende lo que dices, sino que se convierte en un experto altamente especializado simplemente porque has plasmado tus procesos en un archivo de texto.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">1. Las "Skills" no son software, son simples archivos Markdown</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">En el ecosistema de Hermes, una "Skill" no es un programa complejo ni una integración pesada. Se trata, esencialmente, de convertirte en un Arquitecto de IA utilizando el lenguaje que ya conoces. Esta democratización del desarrollo es un cambio de paradigma: ya no necesitas ser programador para dictar el comportamiento de tu agente.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Cada Skill reside en su propia carpeta dentro del directorio </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">~/.hermes/skills/</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">, utilizando un archivo llamado </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">SKILL.md</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> como punto de entrada. Pero no se detiene ahí; para los usuarios que buscan escalabilidad, una carpeta de Skill también puede contener subdirectorios de </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">references/</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">, </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">templates/</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> y </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">scripts/</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">, permitiendo que un simple archivo de texto orqueste recursos mucho más potentes.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Como bien define la filosofía del proyecto:</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui blockquote ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">"No framework to learn, no API to call -- just text that tells Hermes what to do in a specific scenario."</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">2. La inteligencia detrás del gatillo (Triggering Automático)</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Lo que separa a un agente promedio de uno excepcional es la relevancia. Mientras que las instrucciones globales en el archivo </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">CLAUDE.md</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> definen la personalidad base de Hermes, las Skills se activan "on demand". Esto es vital para evitar el "instruction bloat" (inflación de instrucciones), un fenómeno donde los LLM se confunden al intentar procesar cientos de reglas contradictorias al mismo tiempo.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Búsqueda semántica y FTS5</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Bajo el capó, Hermes utiliza una combinación de búsqueda de texto completo (FTS5) y comprensión semántica para decidir qué Skill cargar. Cuando realizas una petición, el sistema prioriza la Skill más relevante sobre las instrucciones globales. Esta arquitectura modular garantiza que Hermes solo cargue la lógica necesaria para la tarea en cuestión, manteniendo la precisión al máximo y el ruido al mínimo.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">3. La anatomía del éxito (Estructura de una Skill)</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Para que una Skill transforme a Hermes en un experto infalible, debe seguir una estructura semántica probada. Tomemos como ejemplo una Skill diseñada para estandarizar mensajes de Git:</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><!----><ul class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Trigger (Disparador):</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Debe ser quirúrgico. En lugar de un vago "cuando hable de código", usa algo como: "Activar cuando el usuario me pida hacer un commit, escribir un mensaje de commit o revisar el historial".</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Rules (Reglas):</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Aquí es donde aplicas la maestría. Un pro-tip de ingeniería es pedirle a la IA que explique el </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">PORQUÉ</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> y no el </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">QUÉ</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> en el cuerpo del mensaje.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Examples (Ejemplos):</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> La clave es el flujo input-to-output. Muestra un ejemplo de cómo una entrada desordenada se convierte en un commit perfecto: feat(auth): add WeChat QR code login.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Don'ts (Restricciones):</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Define límites para evitar desviaciones. Una regla de oro para Git es prohibir explícitamente escribir "archivo modificado XX", ya que en el contexto técnico esto se considera simplemente </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">ruido</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></ul><!----><!----><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Pro-tip: Depuración de Skills</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Como especialista, nunca debes asumir que todo funciona a la primera. Puedes auditar a tu agente preguntándole directamente: "¿Qué Skills tienes cargadas ahora mismo?". Si notas que una Skill no se activa, puedes revisar los registros en </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">~/.hermes/logs/</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> para entender por qué una intención no hizo "match" con tu disparador.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">4. Portabilidad total con agentskills.io</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">La verdadera libertad del usuario radica en no estar atado a una sola herramienta. Gracias al estándar </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">agentskills.io</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">, las Skills son activos portátiles. Lo que construyas para Hermes funcionará en Claude Code, Cursor o Gemini CLI.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Un ejemplo sofisticado es el flujo de "corrección de estilo para WeChat", que funciona como un flujo de trabajo multi-agente contenido en un solo archivo. Esta Skill ejecuta tres pases lógicos:</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><ol class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Verificación de hechos:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Fechas, nombres y datos.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Revisión de estilo:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Elimina muletillas típicas de la IA (como "en conclusión") y rompe patrones de frases repetitivas.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Pulido de detalles:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Ajusta la longitud de los párrafos para lectura en móviles y resalta oraciones clave para mejorar la legibilidad.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></ol><!----><!----><!----><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Este nivel de ingeniería de procesos, antes reservado para desarrolladores de software, ahora es accesible para cualquier persona que sepa redactar sus necesidades.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">5. El Skills Hub y la Comunidad</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Hermes no es solo una hoja en blanco. Viene equipado con un </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Skills Hub</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> integrado que incluye más de 40 Skills preinstaladas que cubren desde MLOps hasta flujos de trabajo avanzados en GitHub.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Para explorar este ecosistema, simplemente pregunta: "¿Qué Skills de la comunidad están disponibles?". Si encuentras una que se adapte a tu flujo, el comando es directo y estrictamente en inglés para el sistema: </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Install XX Skill</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">. La Skill se descargará instantáneamente en tu carpeta local y estará lista para usarse sin necesidad de reiniciar. Recuerda: las Skills de la comunidad son un excelente punto de partida, pero el objetivo final es que las abras y las personalices para que reflejen tu propia voz.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Conclusión: Hacia un futuro de agentes modulares</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">La potencia definitiva de Hermes se desbloquea al entender una distinción fundamental: las </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Skills</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> le enseñan al agente el "cómo" (el comportamiento y la lógica), mientras que el protocolo </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">MCP</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> lo conecta con el "qué" (las herramientas externas y los datos). Al combinar ambos, dejas de tener un chatbot para tener un colaborador modular y autónomo.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">La personalización de la inteligencia artificial ya no es una cuestión de sintaxis compleja, sino de claridad en el pensamiento.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><i class="ng-star-inserted">¿Qué proceso repetitivo de tu vida diaria podrías convertir hoy mismo en una Skill de Markdown?</i><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></element-list-renderer><!----><!----></labs-tailwind-doc-viewer><!---->
+        </section>
+    </main>
+</body>
+</html>

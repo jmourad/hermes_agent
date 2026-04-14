@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>5-Más allá de los comandos: Cómo Hermes está creando una IA que aprende de ti (y por sí sola)</title>
+    <style>
+body.nblm-export-document {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(255, 225, 129, 0.35), transparent 34%),
+    linear-gradient(180deg, #f8f4eb 0%, #eef3fb 100%);
+  color: #162137;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.nblm-export-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 42px 56px;
+}
+
+.nblm-export-shell__header {
+  background: linear-gradient(135deg, #fff7da 0%, #fff3cb 42%, #e9f0ff 100%);
+  border: 1px solid #e4d08d;
+  border-radius: 28px;
+  padding: 30px 32px;
+  margin-bottom: 22px;
+  box-shadow: 0 18px 46px rgba(16, 32, 61, 0.08);
+}
+
+.nblm-export-shell__eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 221, 0, 0.18);
+  color: #7a5200;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-shell__header h1 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+.nblm-export-shell__subtitle,
+.nblm-export-shell__meta {
+  color: #4b5b76;
+  font-size: 14px;
+}
+
+.nblm-export-shell__meta {
+  margin-top: 8px;
+}
+
+.nblm-export-content {
+  display: grid;
+  gap: 18px;
+}
+
+.nblm-export-overview-card,
+.nblm-export-section-card,
+.nblm-export-summary-card,
+.nblm-export-note-card,
+.nblm-export-message {
+  background: #ffffff;
+  border: 1px solid #dde4ef;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(16, 32, 61, 0.07);
+}
+
+.nblm-export-overview-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+  gap: 22px;
+  padding: 24px;
+}
+
+.nblm-export-overview-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #eef3ff;
+  color: #294f86;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-overview-text {
+  margin: 0 0 18px;
+  color: #41516c;
+  font-size: 15px;
+}
+
+.nblm-export-anchor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.nblm-export-anchor,
+.nblm-export-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nblm-export-anchor {
+  background: #f2f5fb;
+  color: #31537d;
+}
+
+.nblm-export-link-btn {
+  background: #173662;
+  color: #ffffff;
+  width: fit-content;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.nblm-export-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nblm-export-metric-card {
+  min-height: 104px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fbfdff 0%, #eef4ff 100%);
+  border: 1px solid #dbe5f2;
+}
+
+.nblm-export-metric-card__value {
+  margin-bottom: 8px;
+  color: #173662;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nblm-export-metric-card__label {
+  color: #52627b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nblm-export-summary-card {
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.nblm-export-summary-card header {
+  padding: 14px 18px;
+  background: #d8e9ff;
+  color: #20426c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-summary-card__body {
+  padding: 18px 20px 20px;
+}
+
+.nblm-export-section-card {
+  padding: 22px;
+}
+
+.nblm-export-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.nblm-export-section-head h2 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.nblm-export-section-head p {
+  margin: 0;
+  color: #53637c;
+}
+
+.nblm-export-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #21426b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nblm-export-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.nblm-export-mini-card {
+  min-width: 0;
+  padding: 16px 16px 18px;
+  border-radius: 18px;
+  background: #f9fbff;
+  border: 1px solid #dde7f4;
+}
+
+.nblm-export-mini-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.nblm-export-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #28496f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nblm-export-pill.is-active {
+  background: #e6f4ea;
+  color: #19683a;
+}
+
+.nblm-export-pill.is-muted {
+  background: #eef2f7;
+  color: #5c697b;
+}
+
+.nblm-export-mini-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.nblm-export-mini-card p {
+  margin: 10px 0 0;
+  color: #5b6981;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.nblm-export-empty-state {
+  padding: 18px;
+  border-radius: 18px;
+  background: #f5f7fb;
+  color: #5b6981;
+  border: 1px dashed #ccd8e7;
+}
+
+.nblm-export-conversation-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.nblm-export-message {
+  padding: 18px 20px 20px;
+}
+
+.nblm-export-message__header {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-message.is-user .nblm-export-message__header {
+  color: #0d652d;
+}
+
+.nblm-export-message.is-assistant .nblm-export-message__header {
+  color: #355b8c;
+}
+
+.nblm-export-date-separator {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.nblm-export-date-separator span {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #516073;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nblm-export-note-card {
+  overflow: hidden;
+}
+
+.nblm-export-note-card__header {
+  padding: 16px 20px 0;
+}
+
+.nblm-export-note-card__header h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+}
+
+.nblm-export-note-card__body {
+  padding: 16px 20px 22px;
+}
+
+.nblm-export-document p,
+.nblm-export-document li {
+  line-height: 1.7;
+}
+
+.nblm-export-document ul,
+.nblm-export-document ol {
+  padding-left: 24px;
+}
+
+.nblm-export-document table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nblm-export-document th,
+.nblm-export-document td {
+  border: 1px solid #d6deea;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.nblm-export-document th {
+  background: #f2f6fc;
+  color: #173662;
+}
+
+.nblm-export-document img {
+  max-width: 100%;
+}
+
+.nblm-export-document labs-tailwind-doc-viewer,
+.nblm-export-document element-list-renderer,
+.nblm-export-document labs-tailwind-structural-element-view-v2,
+.nblm-export-document report-viewer,
+.nblm-export-document table-viewer {
+  display: block;
+}
+
+.nblm-export-document .paragraph {
+  margin: 0 0 16px;
+  color: #273852;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.nblm-export-document .table-paragraph {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nblm-export-document .paragraph.heading1 {
+  margin: 0 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #10213a;
+}
+
+.nblm-export-document .paragraph.heading2,
+.nblm-export-document .paragraph.heading3 {
+  margin: 28px 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #173662;
+}
+
+.nblm-export-document .paragraph.blockquote {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border-left: 4px solid #d4a63f;
+  border-radius: 14px;
+  background: #fff8e7;
+  color: #654f18;
+  font-style: italic;
+}
+
+.nblm-export-document li.paragraph {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 860px) {
+  .nblm-export-shell {
+    padding: 22px 18px 34px;
+  }
+
+  .nblm-export-overview-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nblm-export-metric-grid,
+  .nblm-export-list-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nblm-export-section-head {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body class="nblm-export-document">
+    <main class="nblm-export-shell">
+        <header class="nblm-export-shell__header">
+            <div class="nblm-export-shell__eyebrow">NBLM Toolkit for NotebookLM</div>
+            <h1>5-Más allá de los comandos: Cómo Hermes está creando una IA que aprende de ti (y por sí sola)</h1>
+            <div class="nblm-export-shell__subtitle">Basado en 1 fuente</div>
+            <div class="nblm-export-shell__meta">Exportado el 4/14/2026, 12:01:31 AM</div>
+        </header>
+        
+        <section class="nblm-export-summary-card" id="summary">
+            <header>
+                <span>Resumen</span>
+            </header>
+            <div class="nblm-export-summary-card__body"><p>Exportado desde el visor de artefactos abierto actualmente en NotebookLM.</p><p><strong>Basado en 1 fuente</strong></p><p>Cuaderno: Hermes Agent: Guía Completa de Ingeniería de Harness Automatizada</p></div>
+        </section>
+        <section class="nblm-export-content">
+            <labs-tailwind-doc-viewer class="ng-star-inserted"><element-list-renderer class="ng-star-inserted"><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading1 ng-star-inserted" role="heading" aria-level="1"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Más allá de los comandos: Cómo Hermes está creando una IA que aprende de ti (y por sí sola)</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">1. Introducción: El problema del "eterno principiante"</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Cualquiera que interactúe con modelos de lenguaje actuales conoce la frustración del "eterno principiante": esa necesidad de repetir instrucciones detalladas una y otra vez para que la IA realice una tarea exactamente como nos gusta. A pesar de su potencia, la mayoría de los agentes de IA carecen de </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">memoria procedimental</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">; cada sesión es un lienzo en blanco donde debemos explicar, de nuevo, nuestras preferencias y flujos de trabajo.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Pero, ¿qué pasaría si tu asistente no solo ejecutara órdenes, sino que "aprendiera" a trabajar siguiendo tu estilo personal? Aquí es donde entra </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Hermes</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> y su concepto de </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">"Skills" (Habilidades)</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">, una arquitectura diseñada para eliminar la fricción de la repetición y permitir que la IA evolucione de forma orgánica.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">
+--------------------------------------------------------------------------------
+</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">2. Las Skills no se programan, se cultivan</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">En el ecosistema de Hermes, una </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Skill</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> no es un bloque de código rígido. Técnicamente, es un archivo Markdown independiente almacenado en el directorio </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><code class="code ng-star-inserted">~/.hermes/skills/</code><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> que captura la memoria del agente sobre cómo realizar una tarea.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Piénsalo como si estuvieras entrenando a un </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">nuevo colega</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">: la primera vez lo guías en cada paso; la segunda, aún tiene dudas; pero para la </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">tercera o cuarta vez</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">, ya ha internalizado el proceso. Como indica la visión de Hermes:</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui blockquote ng-star-inserted"><!----><!----><!----><!----><i class="ng-star-inserted">"A Skill is that 'after the third time' state — the agent solidifies the method into a reusable document."</i><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> (Una Habilidad es ese estado de 'después de la tercera vez': el agente solidifica el método en un documento reutilizable).</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Desde una perspectiva estratégica, Hermes clasifica estas capacidades en una jerarquía de valor:</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><!----><ul class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Bundled Skills:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> El </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">punto de partida</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">; capacidades pre-construidas para flujos comunes (GitHub, MLOps).</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Skills Hub:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> El </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">acelerador</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">; paquetes de la comunidad instalables con un clic.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Agent-created Skills:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> La verdadera </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">"killer feature"</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">; habilidades que el agente destila automáticamente tras completar tareas complejas.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></ul><!----><!----><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">
+--------------------------------------------------------------------------------
+</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">3. El fin de los jardines vallados: El estándar "USB" de la IA</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Uno de los mayores obstáculos para la adopción tecnológica es el bloqueo de ecosistema. El modelo tradicional de </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">"App Store"</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> obliga a los desarrolladores a construir versiones específicas para cada plataforma. Hermes rompe esto mediante el estándar </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">agentskills.io</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Este estándar funciona como un </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">puerto USB para la IA</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">: permite que una habilidad "se conecte" en cualquier lugar y simplemente funcione. Actualmente, más de 30 herramientas son compatibles, incluyendo </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Claude Code, Cursor, Copilot, Codex CLI y Gemini CLI</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">. Si optimizas una habilidad en una herramienta, puedes migrarla a Hermes sin fricciones, asegurando que tus activos de conocimiento no sean rehenes de un solo proveedor.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">
+--------------------------------------------------------------------------------
+</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">4. El bucle de aprendizaje: Cuando tu corrección se convierte en evolución</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">A diferencia de sistemas estáticos, las habilidades de Hermes operan dentro de un </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">bucle de aprendizaje</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> continuo:</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><ol class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Ejecutar:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> El agente sigue los pasos registrados en la Skill.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Recolectar Feedback:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Las </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">reacciones</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">, </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">correcciones</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> y nivel de satisfacción del usuario se registran en la memoria de la sesión.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Actualizar:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> El agente analiza el feedback y </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">modifica automáticamente</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> el archivo Markdown de la Skill.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Nueva Ejecución:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> La siguiente vez, el agente aplica la versión mejorada.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></ol><!----><!----><!----><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Como estratega, es vital notar el </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">trade-off</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> (intercambio) aquí: al automatizar este proceso, </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">cedemos parte del control manual sobre las reglas</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> a cambio de una evolución fluida. Mientras expertos como Mitchell Hashimoto añaden reglas manualmente a archivos de configuración ante cada error, Hermes automatiza esa observación y escritura por ti.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Advertencia Crítica:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> La auto-evolución depende de la calidad del feedback. Si el usuario solo indica que "algo anda mal" sin especificar qué, el agente no podrá mejorar con precisión. Como dice el principio de Hermes: </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><i class="ng-star-inserted">"Good feedback = good evolution direction"</i><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">
+--------------------------------------------------------------------------------
+</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">5. Personalización vs. Escala: Por qué "menos" es "más"</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Sistemas como </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">OpenClaw</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> apuestan por la escala masiva con más de 5,700 habilidades genéricas (plantillas) que requieren mantenimiento manual. Hermes, en cambio, apuesta por el </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">ajuste a medida (custom fit)</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Una habilidad de "revisión de código" evolucionará de forma distinta tras un mes de uso en manos de un programador de </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Python</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> que en las de uno de </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Rust</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">. No se trata de cuántas herramientas tienes, sino de qué tan bien se adaptan a tus </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">hábitos de uso orgánicos</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">
+--------------------------------------------------------------------------------
+</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">6. El nacimiento de una Skill en el mundo real</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Veamos cómo se materializa esto con el ejemplo del </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">"GitHub Daily Digest"</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">. Tras pedirle varias veces a Hermes que resuma tus notificaciones, el sistema generará automáticamente un archivo en </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><code class="code ng-star-inserted">~/.hermes/skills/</code><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> con esta estructura:</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><!----><ul class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Trigger Conditions:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> El agente se activa cuando mencionas "GitHub notifications" o "daily summary".</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Steps (Pasos):</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><ol class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Llamar a la MCP de GitHub para obtener notificaciones de las últimas 24 horas.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Filtrar bots.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Agrupar por tipo (PR / Issue / Discussion).</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Ordenar por importancia (menciones &gt; solicitudes de revisión).</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Presentar lista concisa.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></ol><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">User Preferences:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Solo títulos y estado; mostrar PRs e Issues por separado.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></ul><!----><!----><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Lo fascinante es que si un día pides: </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><i class="ng-star-inserted">"esta vez incluye las Discusiones"</i><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">, Hermes no solo cumple la orden, sino que </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">actualiza la Skill permanentemente</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">. Mañana, las discusiones serán parte del estándar sin que tengas que volver a programar la instrucción.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">
+--------------------------------------------------------------------------------
+</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading3 ng-star-inserted" role="heading" aria-level="3"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">7. Conclusión: El futuro de la colaboración hombre-máquina</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">La verdadera autonomía no es magia, es un </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">bucle de mejora continua</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">. Hermes nos muestra que el futuro del desarrollo no consiste en dar órdenes perfectas a herramientas estáticas, sino en cultivar socios tecnológicos que aprendan de cada uno de nuestros clics y correcciones.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">¿Cómo cambiaría tu flujo de trabajo si tu herramienta de IA dejara de ser un simple ejecutor para convertirse en un socio que evoluciona contigo cada día?</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Tal vez sea momento de dejar de dar comandos y empezar a cultivar habilidades.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></element-list-renderer><!----><!----></labs-tailwind-doc-viewer><!---->
+        </section>
+    </main>
+</body>
+</html>

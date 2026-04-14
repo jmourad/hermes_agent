@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>4-De "memoria de pez" a viejo amigo: Cómo la arquitectura de tres capas de Hermes Agent está cambiando nuestra relación con la IA</title>
+    <style>
+body.nblm-export-document {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(255, 225, 129, 0.35), transparent 34%),
+    linear-gradient(180deg, #f8f4eb 0%, #eef3fb 100%);
+  color: #162137;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.nblm-export-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 42px 56px;
+}
+
+.nblm-export-shell__header {
+  background: linear-gradient(135deg, #fff7da 0%, #fff3cb 42%, #e9f0ff 100%);
+  border: 1px solid #e4d08d;
+  border-radius: 28px;
+  padding: 30px 32px;
+  margin-bottom: 22px;
+  box-shadow: 0 18px 46px rgba(16, 32, 61, 0.08);
+}
+
+.nblm-export-shell__eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 221, 0, 0.18);
+  color: #7a5200;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-shell__header h1 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+.nblm-export-shell__subtitle,
+.nblm-export-shell__meta {
+  color: #4b5b76;
+  font-size: 14px;
+}
+
+.nblm-export-shell__meta {
+  margin-top: 8px;
+}
+
+.nblm-export-content {
+  display: grid;
+  gap: 18px;
+}
+
+.nblm-export-overview-card,
+.nblm-export-section-card,
+.nblm-export-summary-card,
+.nblm-export-note-card,
+.nblm-export-message {
+  background: #ffffff;
+  border: 1px solid #dde4ef;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(16, 32, 61, 0.07);
+}
+
+.nblm-export-overview-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+  gap: 22px;
+  padding: 24px;
+}
+
+.nblm-export-overview-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #eef3ff;
+  color: #294f86;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-overview-text {
+  margin: 0 0 18px;
+  color: #41516c;
+  font-size: 15px;
+}
+
+.nblm-export-anchor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.nblm-export-anchor,
+.nblm-export-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nblm-export-anchor {
+  background: #f2f5fb;
+  color: #31537d;
+}
+
+.nblm-export-link-btn {
+  background: #173662;
+  color: #ffffff;
+  width: fit-content;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.nblm-export-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nblm-export-metric-card {
+  min-height: 104px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fbfdff 0%, #eef4ff 100%);
+  border: 1px solid #dbe5f2;
+}
+
+.nblm-export-metric-card__value {
+  margin-bottom: 8px;
+  color: #173662;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nblm-export-metric-card__label {
+  color: #52627b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nblm-export-summary-card {
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.nblm-export-summary-card header {
+  padding: 14px 18px;
+  background: #d8e9ff;
+  color: #20426c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-summary-card__body {
+  padding: 18px 20px 20px;
+}
+
+.nblm-export-section-card {
+  padding: 22px;
+}
+
+.nblm-export-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.nblm-export-section-head h2 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.nblm-export-section-head p {
+  margin: 0;
+  color: #53637c;
+}
+
+.nblm-export-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #21426b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nblm-export-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.nblm-export-mini-card {
+  min-width: 0;
+  padding: 16px 16px 18px;
+  border-radius: 18px;
+  background: #f9fbff;
+  border: 1px solid #dde7f4;
+}
+
+.nblm-export-mini-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.nblm-export-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #28496f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nblm-export-pill.is-active {
+  background: #e6f4ea;
+  color: #19683a;
+}
+
+.nblm-export-pill.is-muted {
+  background: #eef2f7;
+  color: #5c697b;
+}
+
+.nblm-export-mini-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.nblm-export-mini-card p {
+  margin: 10px 0 0;
+  color: #5b6981;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.nblm-export-empty-state {
+  padding: 18px;
+  border-radius: 18px;
+  background: #f5f7fb;
+  color: #5b6981;
+  border: 1px dashed #ccd8e7;
+}
+
+.nblm-export-conversation-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.nblm-export-message {
+  padding: 18px 20px 20px;
+}
+
+.nblm-export-message__header {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-message.is-user .nblm-export-message__header {
+  color: #0d652d;
+}
+
+.nblm-export-message.is-assistant .nblm-export-message__header {
+  color: #355b8c;
+}
+
+.nblm-export-date-separator {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.nblm-export-date-separator span {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #516073;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nblm-export-note-card {
+  overflow: hidden;
+}
+
+.nblm-export-note-card__header {
+  padding: 16px 20px 0;
+}
+
+.nblm-export-note-card__header h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+}
+
+.nblm-export-note-card__body {
+  padding: 16px 20px 22px;
+}
+
+.nblm-export-document p,
+.nblm-export-document li {
+  line-height: 1.7;
+}
+
+.nblm-export-document ul,
+.nblm-export-document ol {
+  padding-left: 24px;
+}
+
+.nblm-export-document table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nblm-export-document th,
+.nblm-export-document td {
+  border: 1px solid #d6deea;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.nblm-export-document th {
+  background: #f2f6fc;
+  color: #173662;
+}
+
+.nblm-export-document img {
+  max-width: 100%;
+}
+
+.nblm-export-document labs-tailwind-doc-viewer,
+.nblm-export-document element-list-renderer,
+.nblm-export-document labs-tailwind-structural-element-view-v2,
+.nblm-export-document report-viewer,
+.nblm-export-document table-viewer {
+  display: block;
+}
+
+.nblm-export-document .paragraph {
+  margin: 0 0 16px;
+  color: #273852;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.nblm-export-document .table-paragraph {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nblm-export-document .paragraph.heading1 {
+  margin: 0 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #10213a;
+}
+
+.nblm-export-document .paragraph.heading2,
+.nblm-export-document .paragraph.heading3 {
+  margin: 28px 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #173662;
+}
+
+.nblm-export-document .paragraph.blockquote {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border-left: 4px solid #d4a63f;
+  border-radius: 14px;
+  background: #fff8e7;
+  color: #654f18;
+  font-style: italic;
+}
+
+.nblm-export-document li.paragraph {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 860px) {
+  .nblm-export-shell {
+    padding: 22px 18px 34px;
+  }
+
+  .nblm-export-overview-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nblm-export-metric-grid,
+  .nblm-export-list-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nblm-export-section-head {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body class="nblm-export-document">
+    <main class="nblm-export-shell">
+        <header class="nblm-export-shell__header">
+            <div class="nblm-export-shell__eyebrow">NBLM Toolkit for NotebookLM</div>
+            <h1>4-De "memoria de pez" a viejo amigo: Cómo la arquitectura de tres capas de Hermes Agent está cambiando nuestra relación con la IA</h1>
+            <div class="nblm-export-shell__subtitle">Basado en 1 fuente</div>
+            <div class="nblm-export-shell__meta">Exportado el 4/14/2026, 12:01:36 AM</div>
+        </header>
+        
+        <section class="nblm-export-summary-card" id="summary">
+            <header>
+                <span>Resumen</span>
+            </header>
+            <div class="nblm-export-summary-card__body"><p>Exportado desde el visor de artefactos abierto actualmente en NotebookLM.</p><p><strong>Basado en 1 fuente</strong></p><p>Cuaderno: Hermes Agent: Guía Completa de Ingeniería de Harness Automatizada</p></div>
+        </section>
+        <section class="nblm-export-content">
+            <labs-tailwind-doc-viewer class="ng-star-inserted"><element-list-renderer class="ng-star-inserted"><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading1 ng-star-inserted" role="heading" aria-level="1"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">De "memoria de pez" a viejo amigo: Cómo la arquitectura de tres capas de Hermes Agent está cambiando nuestra relación con la IA</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Es el impuesto que pagamos por la inteligencia moderna: la amnesia. Cada vez que abrimos una nueva sesión con la mayoría de las herramientas de IA, nos enfrentamos a un extraño brillante pero desmemoriado. Tenemos que explicar, una y otra vez, nuestras preferencias, la estructura de nuestro stack y nuestras manías técnicas.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Hermes Agent nace para romper este ciclo de eterno retorno. Su ambición no es ser un simple repositorio de logs, sino evolucionar hasta convertirse en un "viejo amigo": alguien que no solo recuerda lo que dijiste, sino que entiende quién eres y ha aprendido cómo te gusta que se hagan las cosas.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading2 ng-star-inserted" role="heading" aria-level="2"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">La falacia del almacenamiento masivo: ¿Por qué la memoria es el problema más difícil?</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Suele creerse que solucionar la memoria de una IA es una cuestión de volumen: guardar el historial y cargarlo. No es tan simple. Un usuario activo genera miles de palabras al día; en cuestión de meses, el historial es un laberinto de ruido y repetición.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Intentar embutir todo ese pasado en la "ventana de contexto" de un modelo produce dos resultados catastróficos: o el sistema colapsa por falta de espacio, o la IA se vuelve lenta y errática debido a la sobrecarga cognitiva.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui blockquote ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">"La información realmente valiosa podría ser solo el 10% del total de una conversación."</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Tener una buena memoria no consiste en almacenar más, sino en la capacidad quirúrgica de recuperar lo que importa. Hermes resuelve este dilema mediante una arquitectura de tres capas inspirada en la ciencia cognitiva, priorizando la recuperación bajo demanda sobre la carga masiva.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading2 ng-star-inserted" role="heading" aria-level="2"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">El cerebro de tres capas: Un diseño inspirado en la ciencia cognitiva</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">El diseño de Hermes Agent imita la estructura del cerebro humano para gestionar el conocimiento, permitiendo que la velocidad de respuesta se mantenga esencialmente constante, sin importar cuántos meses de historial existan.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><ol class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Capa 1: Memoria de Sesión (Episódica):</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Responde a "¿Qué pasó?". Utiliza una base de datos </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">SQLite con FTS5</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> para indexación de búsqueda de texto completo. A diferencia de otros sistemas, Hermes no "lee" todo el pasado al iniciar; usa FTS5 para realizar búsquedas precisas por palabras clave y recuperar solo los fragmentos relevantes. Es el hipocampo del sistema.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Capa 2: Memoria Persistente (Semántica):</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Responde a "¿Quién eres?". Aquí se destila el estado durable: tus hábitos de estructura de proyectos, tu toolchain habitual y tus horarios. No son logs, es conocimiento estructurado que persiste entre sesiones.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Capa 3: Memoria de Habilidades (Procedural):</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Responde a "¿Cómo se hacen las cosas?". Se almacena en archivos Markdown en </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><code class="code ng-star-inserted">~/.hermes/skills/</code><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">. Son metodologías y procedimientos operativos que la IA ha validado como efectivos para ti.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></ol><!----><!----><!----><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Las tres capas en acción:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Imagina que pides: </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><i class="ng-star-inserted">"Ayúdame a desplegar este proyecto"</i><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Primero, Hermes busca en la </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">memoria episódica (FTS5)</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> y recupera aquel conflicto de puertos que sufriste en el último despliegue. Luego, consulta la </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">memoria semántica</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> y sabe que utilizas </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Alibaba Cloud ECS con un proxy inverso de Nginx</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">. Finalmente, carga la </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">habilidad (procedural)</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> del checklist de despliegue que ya has validado anteriormente. El resultado no es una alucinación genérica, sino una ejecución precisa y personalizada.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading2 ng-star-inserted" role="heading" aria-level="2"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Honcho: Cuando la IA te conoce mejor que tú mismo</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Más allá del almacenamiento, Hermes integra un sistema de modelado de usuario llamado </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Honcho</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> (desarrollado por Plastic Labs). Honcho no registra datos; infiere tu identidad a través de un </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">modelado dialéctico</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> que cubre 12 capas de identidad.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">A través de la interacción, Honcho detecta patrones que a menudo nosotros mismos ignoramos:</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><!----><ul class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Nivel técnico:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Identifica si puedes leer código pero te cuesta escribirlo desde cero.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Ritmo y estilo:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Nota que prefieres ver resultados primero y explicaciones después, especialmente entre las 9 y 11 PM, tu hora de mayor actividad.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Contradicciones de preferencia:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Este es el punto más profundo. Honcho detecta la brecha entre lo que decimos y lo que hacemos. Si dices que quieres "comentarios exhaustivos" en el código pero sistemáticamente los ignoras al revisar, Honcho aprende a priorizar la brevedad sobre tus instrucciones verbales.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></ul><!----><!----><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Este "contexto invisible" se inyecta en cada interacción, haciendo que la IA se sienta sintonizada con tu realidad técnica y emocional.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading2 ng-star-inserted" role="heading" aria-level="2"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Portabilidad y Propiedad: Tu memoria no vive en la nube</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">En un ecosistema que intenta secuestrar tus datos en servidores remotos, Hermes apuesta por el enfoque </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><i class="ng-star-inserted">local-first</i><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">. Toda tu "relación" con la IA reside en el directorio </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><code class="code ng-star-inserted">~/.hermes/</code><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><!----><ul class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Propiedad total:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Puedes respaldar la carpeta en un USB y llevar tu contexto a otra máquina.</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Sincronización:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Es posible usar Docker montando </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><code class="code ng-star-inserted">/opt/data</code><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> o sincronizar archivos entre dispositivos (aunque se recomienda copia periódica para evitar conflictos de escritura en SQLite).</span><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><li class="paragraph list-item is-rich-chat-ui normal ng-star-inserted"><!----><!----><b class="ng-star-inserted">Seguridad Crítica:</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> Al ser una base de datos local, se reduce el riesgo de exposición, pero el sistema es claro: </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">información sensible como contraseñas o llaves API nunca deben entrar en el store de memoria.</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></li><!----><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></ul><!----><!----><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading2 ng-star-inserted" role="heading" aria-level="2"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">El duelo de filosofías: Hermes Agent vs. Claude Code</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Comparar Hermes con Claude Code es comparar dos formas de entender la colaboración hombre-máquina.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><!----><table-element-view class="ng-star-inserted"><table class="is-rich-chat-ui"><tr class="ng-star-inserted"><!----><th class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Dimensión</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></th><!----><!----><!----><th class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Claude Code</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></th><!----><!----><!----><th class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Hermes Agent</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></th><!----><!----><!----></tr><tr class="ng-star-inserted"><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Formato de memoria</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">CLAUDE.md y archivos de texto</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">SQLite + FTS5 + Skills (Markdown)</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----></tr><tr class="ng-star-inserted"><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Escritura</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Manual o semiautomática</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Totalmente automática (con anulación)</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----></tr><tr class="ng-star-inserted"><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Recuperación</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Carga completa al inicio</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Búsqueda FTS5 bajo demanda</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----></tr><tr class="ng-star-inserted"><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Granularidad</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Nivel de proyecto</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Global y Nivel de proyecto</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----></tr><tr class="ng-star-inserted"><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Modelado de usuario</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Ninguno (el usuario escribe sus reglas)</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Honcho (inferencia de 12 capas)</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----></tr><tr class="ng-star-inserted"><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Compartición global</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Limitada a </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><code class="code ng-star-inserted">~/.claude/CLAUDE.md</code><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Toda la memoria es inherentemente global</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----></tr><tr class="ng-star-inserted"><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><b class="ng-star-inserted">Filosofía</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">"El humano escribe, la IA ejecuta"</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----><!----><td class="ng-star-inserted"><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui table-paragraph normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">"La IA escribe, el humano revisa"</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></td><!----><!----></tr><!----></table></table-element-view><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Claude Code es un arnés tejido a mano, preciso pero costoso de mantener. Hermes es un sistema autoevolutivo; es la diferencia entre redactar tus propias reglas o tener un socio que las aprende observándote.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading2 ng-star-inserted" role="heading" aria-level="2"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">El costo del aprendizaje: Contaminación y Auditoría</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">La memoria perfecta no existe. Hermes enfrenta el riesgo de la </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">contaminación de memoria</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">: si en una etapa temprana la IA infiere incorrectamente que prefieres </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">Python 2</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">, empezará a generar sintaxis obsoleta de forma persistente. El error se vuelve parte de su identidad.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Además, el sistema carece de un mecanismo de expiración automática. Con el tiempo, detalles irrelevantes de tareas únicas de hace meses pueden ensuciar el motor de búsqueda.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Por ello, la </span><!----><!----><!----><!----><!----><!----><!----><!----><b class="ng-star-inserted">auditoría de memoria</b><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> es una higiene necesaria. Periódicamente, el usuario debe revisar </span><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><code class="code ng-star-inserted">~/.hermes/skills/</code><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted"> y la memoria persistente para corregir inferencias erróneas o eliminar habilidades obsoletas. Es, literalmente, el acto de ordenar un cuaderno de notas para mantener la claridad mental del sistema.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui heading2 ng-star-inserted" role="heading" aria-level="2"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Conclusión: De los datos al entendimiento</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Hermes Agent demuestra que el futuro de la IA no está en modelos con más parámetros, sino en arquitecturas con mejor memoria. Al combinar la potencia de búsqueda de FTS5 con la profundidad psicológica de Honcho, se crea un ciclo cerrado de aprendizaje donde el entendimiento es una inevitabilidad matemática.</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----><labs-tailwind-structural-element-view-v2 class="ng-star-inserted"><paragraph-element-view class="ng-star-inserted"><!----><!----><!----><div class="paragraph is-rich-chat-ui normal ng-star-inserted"><!----><!----><!----><!----><!----><!----><!----><!----><span class="ng-star-inserted">Estamos dejando atrás las herramientas que simplemente procesan datos para dar la bienvenida a colaboradores que evolucionan con nosotros. Sin embargo, este espejo digital nos plantea una pregunta inevitable: ¿Estamos listos para que una herramienta refleje no solo nuestra brillantez técnica, sino también nuestras inconsistencias y hábitos más profundos?</span><!----><!----><!----><!----><!----><!----><!----><!----></div><!----></paragraph-element-view><!----><!----><!----><!----><!----><!----></labs-tailwind-structural-element-view-v2><!----><!----></element-list-renderer><!----><!----></labs-tailwind-doc-viewer><!---->
+        </section>
+    </main>
+</body>
+</html>

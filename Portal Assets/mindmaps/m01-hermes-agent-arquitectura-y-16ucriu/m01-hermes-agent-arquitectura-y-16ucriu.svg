@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5748 5748" role="img" aria-label="Hermes Agent: Arquitectura y Autonomía de un Agente Evolutivo">
+  <defs>
+    <linearGradient id="nblmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8df" />
+      <stop offset="100%" stop-color="#edf3ff" />
+    </linearGradient>
+    <linearGradient id="nblmRootFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#173662" />
+      <stop offset="100%" stop-color="#395f97" />
+    </linearGradient>
+    <filter id="nblmShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#112546" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <style>
+    .nblm-mindmap-edge { fill: none; stroke: #8ea5c7; stroke-width: 3; stroke-linecap: round; }
+    .nblm-mindmap-node rect { filter: url(#nblmShadow); }
+    .nblm-mindmap-node.is-active rect { stroke: #d97706; stroke-width: 4; }
+  </style>
+  <rect width="5748" height="5748" rx="40" fill="url(#nblmBg)" />
+  <g transform="translate(2116, 72)">
+    <path d="M 584 300 C 620 300, 620 84, 656 84" class="nblm-mindmap-edge" /><path d="M 584 300 C 620 300, 620 192, 656 192" class="nblm-mindmap-edge" /><path d="M 584 300 C 620 300, 620 300, 656 300" class="nblm-mindmap-edge" /><path d="M 584 300 C 620 300, 620 408, 656 408" class="nblm-mindmap-edge" /><path d="M 584 300 C 620 300, 620 516, 656 516" class="nblm-mindmap-edge" /><path d="M 884 786 C 920 786, 920 624, 956 624" class="nblm-mindmap-edge" /><path d="M 884 786 C 920 786, 920 732, 956 732" class="nblm-mindmap-edge" /><path d="M 884 786 C 920 786, 920 840, 956 840" class="nblm-mindmap-edge" /><path d="M 884 786 C 920 786, 920 948, 956 948" class="nblm-mindmap-edge" /><path d="M 884 1164 C 920 1164, 920 1056, 956 1056" class="nblm-mindmap-edge" /><path d="M 884 1164 C 920 1164, 920 1164, 956 1164" class="nblm-mindmap-edge" /><path d="M 884 1164 C 920 1164, 920 1272, 956 1272" class="nblm-mindmap-edge" /><path d="M 884 1488 C 920 1488, 920 1380, 956 1380" class="nblm-mindmap-edge" /><path d="M 884 1488 C 920 1488, 920 1488, 956 1488" class="nblm-mindmap-edge" /><path d="M 884 1488 C 920 1488, 920 1596, 956 1596" class="nblm-mindmap-edge" /><path d="M 584 1390.8 C 620 1390.8, 620 786, 656 786" class="nblm-mindmap-edge" /><path d="M 584 1390.8 C 620 1390.8, 620 1164, 656 1164" class="nblm-mindmap-edge" /><path d="M 584 1390.8 C 620 1390.8, 620 1488, 656 1488" class="nblm-mindmap-edge" /><path d="M 584 1390.8 C 620 1390.8, 620 1704, 656 1704" class="nblm-mindmap-edge" /><path d="M 584 1390.8 C 620 1390.8, 620 1812, 656 1812" class="nblm-mindmap-edge" /><path d="M 884 2028 C 920 2028, 920 1920, 956 1920" class="nblm-mindmap-edge" /><path d="M 884 2028 C 920 2028, 920 2028, 956 2028" class="nblm-mindmap-edge" /><path d="M 884 2028 C 920 2028, 920 2136, 956 2136" class="nblm-mindmap-edge" /><path d="M 884 2352 C 920 2352, 920 2244, 956 2244" class="nblm-mindmap-edge" /><path d="M 884 2352 C 920 2352, 920 2352, 956 2352" class="nblm-mindmap-edge" /><path d="M 884 2352 C 920 2352, 920 2460, 956 2460" class="nblm-mindmap-edge" /><path d="M 884 2676 C 920 2676, 920 2568, 956 2568" class="nblm-mindmap-edge" /><path d="M 884 2676 C 920 2676, 920 2676, 956 2676" class="nblm-mindmap-edge" /><path d="M 884 2676 C 920 2676, 920 2784, 956 2784" class="nblm-mindmap-edge" /><path d="M 584 2676 C 620 2676, 620 2028, 656 2028" class="nblm-mindmap-edge" /><path d="M 584 2676 C 620 2676, 620 2352, 656 2352" class="nblm-mindmap-edge" /><path d="M 584 2676 C 620 2676, 620 2676, 656 2676" class="nblm-mindmap-edge" /><path d="M 584 2676 C 620 2676, 620 2892, 656 2892" class="nblm-mindmap-edge" /><path d="M 584 2676 C 620 2676, 620 3000, 656 3000" class="nblm-mindmap-edge" /><path d="M 584 2676 C 620 2676, 620 3108, 656 3108" class="nblm-mindmap-edge" /><path d="M 884 3324 C 920 3324, 920 3216, 956 3216" class="nblm-mindmap-edge" /><path d="M 884 3324 C 920 3324, 920 3324, 956 3324" class="nblm-mindmap-edge" /><path d="M 884 3324 C 920 3324, 920 3432, 956 3432" class="nblm-mindmap-edge" /><path d="M 884 3648 C 920 3648, 920 3540, 956 3540" class="nblm-mindmap-edge" /><path d="M 884 3648 C 920 3648, 920 3648, 956 3648" class="nblm-mindmap-edge" /><path d="M 884 3648 C 920 3648, 920 3756, 956 3756" class="nblm-mindmap-edge" /><path d="M 584 3702 C 620 3702, 620 3324, 656 3324" class="nblm-mindmap-edge" /><path d="M 584 3702 C 620 3702, 620 3648, 656 3648" class="nblm-mindmap-edge" /><path d="M 584 3702 C 620 3702, 620 3864, 656 3864" class="nblm-mindmap-edge" /><path d="M 584 3702 C 620 3702, 620 3972, 656 3972" class="nblm-mindmap-edge" /><path d="M 584 4242 C 620 4242, 620 4080, 656 4080" class="nblm-mindmap-edge" /><path d="M 584 4242 C 620 4242, 620 4188, 656 4188" class="nblm-mindmap-edge" /><path d="M 584 4242 C 620 4242, 620 4296, 656 4296" class="nblm-mindmap-edge" /><path d="M 584 4242 C 620 4242, 620 4404, 656 4404" class="nblm-mindmap-edge" /><path d="M 584 4620 C 620 4620, 620 4512, 656 4512" class="nblm-mindmap-edge" /><path d="M 584 4620 C 620 4620, 620 4620, 656 4620" class="nblm-mindmap-edge" /><path d="M 584 4620 C 620 4620, 620 4728, 656 4728" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 300, 356 300" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 1390.8, 356 1390.8" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 2676, 356 2676" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 3702, 356 3702" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 4242, 356 4242" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 4620, 356 4620" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 4836, 356 4836" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 4944, 356 4944" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 5052, 356 5052" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 5160, 356 5160" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 5268, 356 5268" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 5376, 356 5376" class="nblm-mindmap-edge" /><path d="M 328 4080.8307692307694 C 342 4080.8307692307694, 342 5484, 356 5484" class="nblm-mindmap-edge" />
+    
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_7">
+          <rect x="656" y="52" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="76">Harness Engineering</tspan><tspan x="674" y="94">automatizado</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_8">
+          <rect x="656" y="161" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="185">Agente que crece solo</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_9">
+          <rect x="656" y="268" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="292">Filosofía Open-Source</tspan><tspan x="674" y="310">(MIT)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_10">
+          <rect x="656" y="376" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="400">Control del usuario y</tspan><tspan x="674" y="418">neutralidad</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_58">
+          <rect x="656" y="485" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="509">Ciclo de Aprendizaje</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_1">
+          <rect x="356" y="268" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="292">Conceptos</tspan><tspan x="374" y="310">Fundamentales&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_26">
+          <rect x="956" y="593" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="617">Curación de memoria</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_27">
+          <rect x="956" y="700" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="724">Creación autónoma de</tspan><tspan x="974" y="742">Skills</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_28">
+          <rect x="956" y="809" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="833">Auto-mejora continua</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_29">
+          <rect x="956" y="916" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="940">Modelado del usuario</tspan><tspan x="974" y="958">(Honcho)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_11">
+          <rect x="656" y="755" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="779">Ciclo de Aprendizaje&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_30">
+          <rect x="956" y="1024" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="1048">Sesión (Episódica -</tspan><tspan x="974" y="1066">SQLite/FTS5)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_31">
+          <rect x="956" y="1132" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="1156">Persistente (Semántica</tspan><tspan x="974" y="1174">- Perfil)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_32">
+          <rect x="956" y="1240" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="1264">Skills (Procedimental</tspan><tspan x="974" y="1282">- Métodos)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_12">
+          <rect x="656" y="1133" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="1157">Memoria de Tres Capas&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_33">
+          <rect x="956" y="1348" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="1372">Archivos Markdown</tspan><tspan x="974" y="1390">(.md)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_34">
+          <rect x="956" y="1456" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="1480">Estándar</tspan><tspan x="974" y="1498">agentskills.io</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_35">
+          <rect x="956" y="1565" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="1589">Skills Hub comunitario</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_13">
+          <rect x="656" y="1457" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="1481">Sistema de Skills&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_59">
+          <rect x="656" y="1673" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="1697">Memoria de Tres Capas</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_60">
+          <rect x="656" y="1781" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="1805">Sistema de Skills</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_2">
+          <rect x="356" y="1358.8" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="1382.8">Mecanismos</tspan><tspan x="374" y="1400.8">Principales&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_36">
+          <rect x="956" y="1888" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="1912">Ejecución</tspan><tspan x="974" y="1930">(Terminal/Código)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_37">
+          <rect x="956" y="1996" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="2020">Información</tspan><tspan x="974" y="2038">(Navegador/Búsqueda)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_38">
+          <rect x="956" y="2105" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="2129">Media (Visión/TTS)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_14">
+          <rect x="656" y="1997" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="2021">Herramientas Nativas&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_39">
+          <rect x="956" y="2213" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="2237">Conexión a 6,000+ Apps</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_40">
+          <rect x="956" y="2320" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="2344">Integración con GitHub</tspan><tspan x="974" y="2362">y BD</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_41">
+          <rect x="956" y="2429" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="2453">Modos stdio y HTTP</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_15">
+          <rect x="656" y="2321" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="2345">Protocolo MCP&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_42">
+          <rect x="956" y="2537" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="2561">Delegación de tareas</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_43">
+          <rect x="956" y="2644" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="2668">Máximo 3 sub-agentes</tspan><tspan x="974" y="2686">concurrentes</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_44">
+          <rect x="956" y="2752" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="2776">Aislamiento de</tspan><tspan x="974" y="2794">contexto</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_16">
+          <rect x="656" y="2644" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="2668">Orquestación</tspan><tspan x="674" y="2686">Multi-Agente&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_61">
+          <rect x="656" y="2861" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="2885">Herramientas Nativas</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_62">
+          <rect x="656" y="2969" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="2993">Protocolo MCP</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_63">
+          <rect x="656" y="3076" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="3100">Orquestación</tspan><tspan x="674" y="3118">Multi-Agente</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_3">
+          <rect x="356" y="2644" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="2668">Herramientas y</tspan><tspan x="374" y="2686">Conectividad&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_45">
+          <rect x="956" y="3184" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="3208">Local (Script un solo</tspan><tspan x="974" y="3226">paso)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_46">
+          <rect x="956" y="3293" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="3317">Docker (Aislamiento)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_47">
+          <rect x="956" y="3400" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="3424">VPS $5 (Disponibilidad</tspan><tspan x="974" y="3442">24/7)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_17">
+          <rect x="656" y="3292" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="3316">Opciones de</tspan><tspan x="674" y="3334">Instalación&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_48">
+          <rect x="956" y="3509" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="3533">Messaging Gateway</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_49">
+          <rect x="956" y="3616" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="3640">Telegram (Bot</tspan><tspan x="974" y="3658">personal)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-3" data-node-id="mindmap_node_50">
+          <rect x="956" y="3724" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="974" y="3748">Discord y Slack</tspan><tspan x="974" y="3766">(Equipos)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_18">
+          <rect x="656" y="3616" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="3640">Acceso</tspan><tspan x="674" y="3658">Multi-plataforma&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_64">
+          <rect x="656" y="3832" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="3856">Opciones de</tspan><tspan x="674" y="3874">Instalación</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_65">
+          <rect x="656" y="3940" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="3964">Acceso</tspan><tspan x="674" y="3982">Multi-plataforma</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_4">
+          <rect x="356" y="3670" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="3694">Configuración y</tspan><tspan x="374" y="3712">Despliegue&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_19">
+          <rect x="656" y="4048" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="4072">Asistente de</tspan><tspan x="674" y="4090">conocimiento personal</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_20">
+          <rect x="656" y="4156" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="4180">Automatización de</tspan><tspan x="674" y="4198">desarrollo (CI/CD)</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_21">
+          <rect x="656" y="4264" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="4288">Creación de contenido</tspan><tspan x="674" y="4306">en serie</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_22">
+          <rect x="656" y="4372" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="4396">Revisiones de código</tspan><tspan x="674" y="4414">automáticas</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_5">
+          <rect x="356" y="4211" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="4235">Escenarios de Uso&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_23">
+          <rect x="656" y="4471" width="228" height="82" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="4495">Claude Code:</tspan><tspan x="674" y="4513">Programación</tspan><tspan x="674" y="4531">interactiva</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_24">
+          <rect x="656" y="4579" width="228" height="82" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="4603">OpenClaw:</tspan><tspan x="674" y="4621">Configuración</tspan><tspan x="674" y="4639">transparente</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-2" data-node-id="mindmap_node_25">
+          <rect x="656" y="4696" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="674" y="4720">Hermes: Autonomía y</tspan><tspan x="674" y="4738">auto-evolución</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_6">
+          <rect x="356" y="4588" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="4612">Comparativa de</tspan><tspan x="374" y="4630">Herramientas&lt;</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_51">
+          <rect x="356" y="4805" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="4829">Hermes Agent</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_52">
+          <rect x="356" y="4912" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="4936">Conceptos</tspan><tspan x="374" y="4954">Fundamentales</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_53">
+          <rect x="356" y="5021" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="5045">Mecanismos Principales</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_54">
+          <rect x="356" y="5128" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="5152">Herramientas y</tspan><tspan x="374" y="5170">Conectividad</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_55">
+          <rect x="356" y="5236" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="5260">Configuración y</tspan><tspan x="374" y="5278">Despliegue</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_56">
+          <rect x="356" y="5345" width="228" height="62" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="5369">Escenarios de Uso</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-1" data-node-id="mindmap_node_57">
+          <rect x="356" y="5452" width="228" height="64" rx="18" ry="18" fill="#ffffff" stroke="rgba(179, 196, 222, 0.86)" />
+          <text fill="#183055" font-size="14" font-weight="600"><tspan x="374" y="5476">Comparativa de</tspan><tspan x="374" y="5494">Herramientas</tspan></text>
+        </g>
+        <g class="nblm-mindmap-node level-0" data-node-id="mindmap_node_0">
+          <rect x="56" y="4044.8307692307694" width="272" height="72" rx="18" ry="18" fill="url(#nblmRootFill)" stroke="rgba(17, 47, 93, 0.82)" />
+          <text fill="#ffffff" font-size="14" font-weight="700"><tspan x="74" y="4068.8307692307694">Hermes Agent&lt;</tspan></text>
+        </g>
+  </g>
+</svg>

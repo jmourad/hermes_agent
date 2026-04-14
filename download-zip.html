@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preparando descarga ZIP</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: linear-gradient(180deg, #fbf7ee 0%, #edf3ff 100%); color: #132238; font-family: "Aptos", "Segoe UI", sans-serif; }
+    main { max-width: 720px; margin: 24px; padding: 32px; border-radius: 28px; background: rgba(255,255,255,0.92); border: 1px solid rgba(210,221,235,0.92); box-shadow: 0 20px 56px rgba(16,32,61,0.12); }
+    h1 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 4vw, 48px); line-height: 1.05; }
+    p { margin: 0 0 14px; color: #4b5d75; line-height: 1.7; }
+    a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #173662; color: #fff; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Preparando descarga ZIP</h1>
+    <p>Esta página auxiliar abrirá el portal local e iniciará automáticamente el empaquetado ZIP.</p>
+    <p>Si no ocurre nada, usa este enlace.</p>
+    <a id="nblm-zip-launch" href="index.html#download-zip">Abrir flujo ZIP del portal</a>
+  </main>
+  <script>
+    window.setTimeout(() => {
+      try {
+        window.location.replace('index.html#download-zip');
+      } catch {
+        document.getElementById('nblm-zip-launch')?.focus?.();
+      }
+    }, 120);
+  </script>
+</body>
+</html>

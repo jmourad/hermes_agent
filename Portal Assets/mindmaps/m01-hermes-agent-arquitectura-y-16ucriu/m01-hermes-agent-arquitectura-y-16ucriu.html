@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hermes Agent: Arquitectura y Autonomía de un Agente Evolutivo</title>
+  <style>
+    body { margin: 0; background: linear-gradient(180deg, #fbf7ee 0%, #edf3ff 100%); color: #142338; font-family: "Aptos", "Segoe UI", sans-serif; }
+    .nblm-mindmap-shell { max-width: 1320px; margin: 0 auto; padding: 24px 18px 36px; }
+    .nblm-mindmap-hero { margin-bottom: 18px; padding: 28px; border-radius: 28px; background: linear-gradient(140deg, rgba(255,248,223,0.96) 0%, rgba(238,244,255,0.98) 100%); border: 1px solid rgba(220, 210, 176, 0.84); box-shadow: 0 18px 50px rgba(16, 32, 61, 0.08); }
+    .nblm-mindmap-eyebrow { display: inline-flex; padding: 7px 12px; border-radius: 999px; background: rgba(23, 54, 98, 0.09); color: #23436d; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .nblm-mindmap-hero h1 { margin: 14px 0 12px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 4vw, 52px); line-height: 1.04; }
+    .nblm-mindmap-hero p { margin: 0 0 14px; max-width: 72ch; color: #51627a; line-height: 1.7; }
+    .nblm-mindmap-hero__meta { color: #5d6b81; font-size: 13px; font-weight: 700; }
+    .nblm-mindmap-layout { display: grid; grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.8fr); gap: 18px; }
+    .nblm-mindmap-panel { padding: 18px; border-radius: 24px; background: rgba(255,255,255,0.88); border: 1px solid rgba(210, 221, 235, 0.92); box-shadow: 0 14px 36px rgba(16, 32, 61, 0.06); }
+    .nblm-mindmap-panel h2 { margin: 0 0 12px; font-family: Georgia, "Times New Roman", serif; font-size: 28px; }
+    .nblm-mindmap-search { display: grid; gap: 8px; margin-bottom: 16px; }
+    .nblm-mindmap-search span { color: #56657e; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .nblm-mindmap-search input { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid #dbe5f2; font: inherit; }
+    .nblm-mindmap-outline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .nblm-mindmap-outline ul { list-style: none; margin: 10px 0 0 18px; padding: 0 0 0 14px; border-left: 1px solid #dbe5f2; display: grid; gap: 10px; }
+    .nblm-mindmap-outline li[hidden] { display: none !important; }
+    .nblm-mindmap-outline__row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: start; }
+    .nblm-mindmap-outline__toggle,
+    .nblm-mindmap-outline__focus { border-radius: 14px; border: 1px solid #dbe5f2; background: #fff; color: #183055; font: inherit; font-weight: 700; cursor: pointer; transition: transform 140ms ease, border-color 140ms ease, background 140ms ease; }
+    .nblm-mindmap-outline__toggle { min-height: 34px; }
+    .nblm-mindmap-outline__focus { width: 100%; text-align: left; padding: 11px 12px; font-weight: 600; }
+    .nblm-mindmap-outline__focus.is-active { border-color: #d97706; background: #fff5df; }
+    .nblm-mindmap-outline__toggle[disabled] { opacity: 0.45; cursor: default; }
+    .nblm-mindmap-no-results { padding: 14px; border-radius: 16px; background: #f7f9fd; border: 1px dashed #cfdbeb; color: #5d6a80; }
+    .nblm-mindmap-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .nblm-mindmap-toolbar button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #dbe5f2; background: #fff; color: #1b355b; font: inherit; font-weight: 700; cursor: pointer; }
+    .nblm-mindmap-toolbar__hint { color: #56657e; font-size: 13px; font-weight: 600; }
+    .nblm-mindmap-canvas-wrap { overflow: auto; border-radius: 20px; background: linear-gradient(180deg, #fffdf6 0%, #f2f7ff 100%); border: 1px solid #dbe5f2; cursor: grab; touch-action: none; overscroll-behavior: contain; }
+    .nblm-mindmap-canvas-wrap.is-dragging { cursor: grabbing; }
+    .nblm-mindmap-canvas { min-height: 480px; }
+    .nblm-mindmap-canvas svg { display: block; user-select: none; -webkit-user-select: none; }
+    .nblm-mindmap-panel--canvas { min-width: 0; }
+    .nblm-mindmap-node { cursor: pointer; }
+    .nblm-mindmap-node rect { fill: #ffffff; stroke: rgba(178, 196, 223, 0.9); stroke-width: 1.5; transition: fill 160ms ease, stroke 160ms ease; }
+    .nblm-mindmap-node text { fill: #183055; font-family: "Aptos", "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; pointer-events: none; }
+    .nblm-mindmap-node__toggle circle { fill: #d9e7ff; }
+    .nblm-mindmap-node__toggle text { font-size: 16px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+    .nblm-mindmap-node.is-root rect { fill: url(#nblmRootFill); stroke: rgba(17, 47, 93, 0.82); }
+    .nblm-mindmap-node.is-root text { fill: #ffffff; }
+    .nblm-mindmap-node.is-active rect { stroke: #d97706; stroke-width: 3; }
+    .nblm-mindmap-node.is-match rect { stroke: #2f6feb; stroke-width: 3; }
+    .nblm-mindmap-edge { fill: none; stroke: #90a8cb; stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 940px) { .nblm-mindmap-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <script id="nblm-mindmap-data" type="application/json">{"tree":{"id":"mindmap_node_0","text":"Hermes Agent\u003c","level":0,"children":[{"id":"mindmap_node_1","text":"Conceptos Fundamentales\u003c","level":1,"children":[{"id":"mindmap_node_7","text":"Harness Engineering automatizado","level":2,"children":[]},{"id":"mindmap_node_8","text":"Agente que crece solo","level":2,"children":[]},{"id":"mindmap_node_9","text":"Filosofía Open-Source (MIT)","level":2,"children":[]},{"id":"mindmap_node_10","text":"Control del usuario y neutralidad","level":2,"children":[]},{"id":"mindmap_node_58","text":"Ciclo de Aprendizaje","level":2,"children":[]}]},{"id":"mindmap_node_2","text":"Mecanismos Principales\u003c","level":1,"children":[{"id":"mindmap_node_11","text":"Ciclo de Aprendizaje\u003c","level":2,"children":[{"id":"mindmap_node_26","text":"Curación de memoria","level":3,"children":[]},{"id":"mindmap_node_27","text":"Creación autónoma de Skills","level":3,"children":[]},{"id":"mindmap_node_28","text":"Auto-mejora continua","level":3,"children":[]},{"id":"mindmap_node_29","text":"Modelado del usuario (Honcho)","level":3,"children":[]}]},{"id":"mindmap_node_12","text":"Memoria de Tres Capas\u003c","level":2,"children":[{"id":"mindmap_node_30","text":"Sesión (Episódica - SQLite/FTS5)","level":3,"children":[]},{"id":"mindmap_node_31","text":"Persistente (Semántica - Perfil)","level":3,"children":[]},{"id":"mindmap_node_32","text":"Skills (Procedimental - Métodos)","level":3,"children":[]}]},{"id":"mindmap_node_13","text":"Sistema de Skills\u003c","level":2,"children":[{"id":"mindmap_node_33","text":"Archivos Markdown (.md)","level":3,"children":[]},{"id":"mindmap_node_34","text":"Estándar agentskills.io","level":3,"children":[]},{"id":"mindmap_node_35","text":"Skills Hub comunitario","level":3,"children":[]}]},{"id":"mindmap_node_59","text":"Memoria de Tres Capas","level":2,"children":[]},{"id":"mindmap_node_60","text":"Sistema de Skills","level":2,"children":[]}]},{"id":"mindmap_node_3","text":"Herramientas y Conectividad\u003c","level":1,"children":[{"id":"mindmap_node_14","text":"Herramientas Nativas\u003c","level":2,"children":[{"id":"mindmap_node_36","text":"Ejecución (Terminal/Código)","level":3,"children":[]},{"id":"mindmap_node_37","text":"Información (Navegador/Búsqueda)","level":3,"children":[]},{"id":"mindmap_node_38","text":"Media (Visión/TTS)","level":3,"children":[]}]},{"id":"mindmap_node_15","text":"Protocolo MCP\u003c","level":2,"children":[{"id":"mindmap_node_39","text":"Conexión a 6,000+ Apps","level":3,"children":[]},{"id":"mindmap_node_40","text":"Integración con GitHub y BD","level":3,"children":[]},{"id":"mindmap_node_41","text":"Modos stdio y HTTP","level":3,"children":[]}]},{"id":"mindmap_node_16","text":"Orquestación Multi-Agente\u003c","level":2,"children":[{"id":"mindmap_node_42","text":"Delegación de tareas","level":3,"children":[]},{"id":"mindmap_node_43","text":"Máximo 3 sub-agentes concurrentes","level":3,"children":[]},{"id":"mindmap_node_44","text":"Aislamiento de contexto","level":3,"children":[]}]},{"id":"mindmap_node_61","text":"Herramientas Nativas","level":2,"children":[]},{"id":"mindmap_node_62","text":"Protocolo MCP","level":2,"children":[]},{"id":"mindmap_node_63","text":"Orquestación Multi-Agente","level":2,"children":[]}]},{"id":"mindmap_node_4","text":"Configuración y Despliegue\u003c","level":1,"children":[{"id":"mindmap_node_17","text":"Opciones de Instalación\u003c","level":2,"children":[{"id":"mindmap_node_45","text":"Local (Script un solo paso)","level":3,"children":[]},{"id":"mindmap_node_46","text":"Docker (Aislamiento)","level":3,"children":[]},{"id":"mindmap_node_47","text":"VPS $5 (Disponibilidad 24/7)","level":3,"children":[]}]},{"id":"mindmap_node_18","text":"Acceso Multi-plataforma\u003c","level":2,"children":[{"id":"mindmap_node_48","text":"Messaging Gateway","level":3,"children":[]},{"id":"mindmap_node_49","text":"Telegram (Bot personal)","level":3,"children":[]},{"id":"mindmap_node_50","text":"Discord y Slack (Equipos)","level":3,"children":[]}]},{"id":"mindmap_node_64","text":"Opciones de Instalación","level":2,"children":[]},{"id":"mindmap_node_65","text":"Acceso Multi-plataforma","level":2,"children":[]}]},{"id":"mindmap_node_5","text":"Escenarios de Uso\u003c","level":1,"children":[{"id":"mindmap_node_19","text":"Asistente de conocimiento personal","level":2,"children":[]},{"id":"mindmap_node_20","text":"Automatización de desarrollo (CI/CD)","level":2,"children":[]},{"id":"mindmap_node_21","text":"Creación de contenido en serie","level":2,"children":[]},{"id":"mindmap_node_22","text":"Revisiones de código automáticas","level":2,"children":[]}]},{"id":"mindmap_node_6","text":"Comparativa de Herramientas\u003c","level":1,"children":[{"id":"mindmap_node_23","text":"Claude Code: Programación interactiva","level":2,"children":[]},{"id":"mindmap_node_24","text":"OpenClaw: Configuración transparente","level":2,"children":[]},{"id":"mindmap_node_25","text":"Hermes: Autonomía y auto-evolución","level":2,"children":[]}]},{"id":"mindmap_node_51","text":"Hermes Agent","level":1,"children":[]},{"id":"mindmap_node_52","text":"Conceptos Fundamentales","level":1,"children":[]},{"id":"mindmap_node_53","text":"Mecanismos Principales","level":1,"children":[]},{"id":"mindmap_node_54","text":"Herramientas y Conectividad","level":1,"children":[]},{"id":"mindmap_node_55","text":"Configuración y Despliegue","level":1,"children":[]},{"id":"mindmap_node_56","text":"Escenarios de Uso","level":1,"children":[]},{"id":"mindmap_node_57","text":"Comparativa de Herramientas","level":1,"children":[]}]},"nodeCount":66}</script>
+  <script id="nblm-mindmap-copy" type="application/json">{"eyebrow":"Mapa mental local","intro":"Vista interactiva generada desde el briefing local. Haz clic en cualquier nodo para expandir o colapsar ramas, arrastra el lienzo para desplazarte y explora el mapa como en una herramienta de mapas mentales.","searchLabel":"Buscar nodo","searchPlaceholder":"Filtrar por texto del nodo...","zoomIn":"Acercar","zoomOut":"Alejar","reset":"Reset","expandAll":"Expandir todo","collapseAll":"Colapsar","centerRoot":"Centrar raíz","outline":"Estructura","canvas":"Vista gráfica","nodes":"nodos","noMatches":"No hay nodos que coincidan con la búsqueda actual.","instructions":"Haz clic en un nodo para abrir o cerrar sus ramas. Arrastra el lienzo para moverte y usa Ctrl + rueda o los botones para ajustar el zoom.","interactive":"Interactivo","collapsed":"Colapsado","expanded":"Expandido"}</script>
+  <main class="nblm-mindmap-shell">
+    <header class="nblm-mindmap-hero">
+      <div class="nblm-mindmap-eyebrow">Mapa mental local</div>
+      <h1>Hermes Agent: Arquitectura y Autonomía de un Agente Evolutivo</h1>
+      <p>Vista interactiva generada desde el briefing local. Haz clic en cualquier nodo para expandir o colapsar ramas, arrastra el lienzo para desplazarte y explora el mapa como en una herramienta de mapas mentales.</p>
+      <div class="nblm-mindmap-hero__meta">66 nodos</div>
+    </header>
+    <section class="nblm-mindmap-layout">
+      <aside class="nblm-mindmap-panel">
+        <h2>Estructura</h2>
+        <label class="nblm-mindmap-search">
+          <span>Buscar nodo</span>
+          <input id="nblm-mindmap-search" type="search" placeholder="Filtrar por texto del nodo..." />
+        </label>
+        <div class="nblm-mindmap-toolbar">
+          <button type="button" data-graph-action="expand-all">Expandir todo</button>
+          <button type="button" data-graph-action="collapse-all">Colapsar</button>
+        </div>
+        <div class="nblm-mindmap-no-results" id="nblm-mindmap-empty" hidden>No hay nodos que coincidan con la búsqueda actual.</div>
+        <div id="nblm-mindmap-outline"></div>
+      </aside>
+      <section class="nblm-mindmap-panel nblm-mindmap-panel--canvas">
+        <h2>Vista gráfica</h2>
+        <div class="nblm-mindmap-toolbar">
+          <button type="button" data-zoom="in">Acercar</button>
+          <button type="button" data-zoom="out">Alejar</button>
+          <button type="button" data-zoom="reset">Reset</button>
+          <button type="button" data-graph-action="center-root">Centrar raíz</button>
+          <div class="nblm-mindmap-toolbar__hint">Haz clic en un nodo para abrir o cerrar sus ramas. Arrastra el lienzo para moverte y usa Ctrl + rueda o los botones para ajustar el zoom.</div>
+        </div>
+        <div class="nblm-mindmap-canvas-wrap" id="nblm-mindmap-wrap">
+          <div class="nblm-mindmap-canvas" id="nblm-mindmap-canvas">
+            <svg id="nblm-mindmap-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hermes Agent: Arquitectura y Autonomía de un Agente Evolutivo"></svg>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const data = JSON.parse(document.getElementById('nblm-mindmap-data').textContent);
+      const copy = JSON.parse(document.getElementById('nblm-mindmap-copy').textContent);
+      const searchInput = document.getElementById('nblm-mindmap-search');
+      const emptyState = document.getElementById('nblm-mindmap-empty');
+      const outlineRoot = document.getElementById('nblm-mindmap-outline');
+      const wrap = document.getElementById('nblm-mindmap-wrap');
+      const svg = document.getElementById('nblm-mindmap-svg');
+      const state = {
+        scale: 1,
+        activeId: data.tree ? data.tree.id : '',
+        expanded: new Set(),
+        query: '',
+        matches: new Set(),
+        pointerBlockUntil: 0
+      };
+      const interaction = {
+        active: false,
+        dragging: false,
+        pointerId: null,
+        startX: 0,
+        startY: 0,
+        startLeft: 0,
+        startTop: 0
+      };
+      const nodeMap = new Map();
+      let lastLayout = null;
+
+      const esc = (value) => String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const normalize = (value) => String(value || '').toLowerCase().trim();
+
+      function clampScale(value) {
+        return Math.max(0.55, Math.min(3.2, Number(value) || 1));
+      }
+
+      function setDraggingState(isDragging) {
+        if (!wrap) return;
+        wrap.classList.toggle('is-dragging', Boolean(isDragging));
+      }
+
+      function indexTree(node, parentId, ancestors) {
+        if (!node) return;
+        node.parentId = parentId || null;
+        node.ancestors = Array.isArray(ancestors) ? ancestors.slice() : [];
+        node.children = Array.isArray(node.children) ? node.children : [];
+        nodeMap.set(node.id, node);
+        node.children.forEach((child) => indexTree(child, node.id, node.ancestors.concat(node.id)));
+      }
+
+      function seedExpanded(node, maxDepth) {
+        if (!node) return;
+        if (Array.isArray(node.children) && node.children.length > 0 && Number(node.level || 0) < maxDepth) {
+          state.expanded.add(node.id);
+        }
+        node.children.forEach((child) => seedExpanded(child, maxDepth));
+      }
+
+      function ensureAncestorsExpanded(nodeId) {
+        const node = nodeMap.get(nodeId);
+        if (!node) return;
+        (node.ancestors || []).forEach((ancestorId) => state.expanded.add(ancestorId));
+      }
+
+      function wrapText(text, maxChars) {
+        const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+        if (words.length === 0) return [''];
+        const lines = [];
+        let current = words.shift() || '';
+        words.forEach((word) => {
+          if ((current + ' ' + word).trim().length <= maxChars) {
+            current = (current + ' ' + word).trim();
+          } else {
+            lines.push(current);
+            current = word;
+          }
+        });
+        if (current) lines.push(current);
+        return lines.slice(0, 4);
+      }
+
+      function measureNode(node) {
+        const lines = wrapText(node.text, Number(node.level || 0) === 0 ? 28 : 22);
+        const longest = lines.reduce((max, line) => Math.max(max, line.length), 0);
+        const width = Math.min(Number(node.level || 0) === 0 ? 410 : 340, Math.max(Number(node.level || 0) === 0 ? 230 : 190, 56 + (longest * 8.5)));
+        const height = Math.max(Number(node.level || 0) === 0 ? 84 : 66, 30 + (lines.length * 20));
+        return { lines, width, height };
+      }
+
+      function buildLayout() {
+        const leftPadding = 48;
+        const topPadding = 70;
+        const horizontalGap = 320;
+        const verticalGap = 112;
+        let leafIndex = 0;
+        let maxDepth = 0;
+        const nodes = [];
+        const edges = [];
+
+        function visit(node, depth) {
+          maxDepth = Math.max(maxDepth, depth);
+          const metrics = measureNode(node);
+          const expanded = state.expanded.has(node.id);
+          const children = expanded ? node.children : [];
+          const childLayouts = children.map((child) => visit(child, depth + 1));
+          const centerY = childLayouts.length > 0
+            ? childLayouts.reduce((sum, child) => sum + child.centerY, 0) / childLayouts.length
+            : topPadding + (leafIndex++ * verticalGap);
+          const layoutNode = {
+            id: node.id,
+            text: node.text,
+            level: Number(node.level || 0),
+            x: leftPadding + (depth * horizontalGap),
+            top: centerY - (metrics.height / 2),
+            width: metrics.width,
+            height: metrics.height,
+            centerY,
+            lines: metrics.lines,
+            hasChildren: node.children.length > 0,
+            expanded: expanded,
+            childIds: children.map((child) => child.id)
+          };
+          nodes.push(layoutNode);
+          childLayouts.forEach((child) => {
+            edges.push({ from: node.id, to: child.id });
+          });
+          return { id: node.id, centerY: centerY };
+        }
+
+        if (data.tree) visit(data.tree, 0);
+
+        return {
+          nodes: nodes,
+          edges: edges,
+          width: leftPadding + ((maxDepth + 1) * horizontalGap) + 420,
+          height: topPadding + (Math.max(1, leafIndex) * verticalGap)
+        };
+      }
+
+      function renderOutlineNode(node) {
+        const query = normalize(state.query);
+        const isMatch = !query || normalize(node.text).includes(query);
+        const childHtml = (node.children || []).map(renderOutlineNode).join('');
+        const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+        const isExpanded = state.expanded.has(node.id);
+        const shouldShowChildren = hasChildren && (isExpanded || query);
+        return '<li data-outline-node="' + esc(node.id) + '">' +
+          '<div class="nblm-mindmap-outline__row">' +
+            '<button class="nblm-mindmap-outline__toggle" type="button" data-outline-toggle="' + esc(node.id) + '"' + (hasChildren ? '' : ' disabled') + '>' + (hasChildren ? (isExpanded ? '−' : '+') : '•') + '</button>' +
+            '<button class="nblm-mindmap-outline__focus' + (state.activeId === node.id ? ' is-active' : '') + '" type="button" data-node-jump="' + esc(node.id) + '">' + esc(node.text) + '</button>' +
+          '</div>' +
+          (hasChildren ? '<ul' + (shouldShowChildren ? '' : ' hidden') + '>' + childHtml + '</ul>' : '') +
+        '</li>';
+      }
+
+      function applyOutlineSearchVisibility() {
+        const query = normalize(state.query);
+        let visibleCount = 0;
+
+        function evaluate(item) {
+          const focusButton = item.querySelector(':scope > .nblm-mindmap-outline__row > [data-node-jump]');
+          const ownMatch = !query || normalize(focusButton ? focusButton.textContent : '').includes(query);
+          const childItems = Array.from(item.querySelectorAll(':scope > ul > li'));
+          const childMatch = childItems.some((child) => evaluate(child));
+          const visible = ownMatch || childMatch;
+          item.hidden = !visible;
+          if (ownMatch) visibleCount += 1;
+          return visible;
+        }
+
+        Array.from(outlineRoot.querySelectorAll('.nblm-mindmap-outline > li')).forEach((item) => evaluate(item));
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+      }
+
+      function updateMatches() {
+        const query = normalize(state.query);
+        state.matches = new Set();
+        if (!query) return;
+        nodeMap.forEach((node) => {
+          if (normalize(node.text).includes(query)) {
+            state.matches.add(node.id);
+            ensureAncestorsExpanded(node.id);
+          }
+        });
+        if (state.matches.size > 0 && !state.matches.has(state.activeId)) {
+          state.activeId = Array.from(state.matches)[0];
+        }
+      }
+
+      function renderSvg(layout) {
+        const byId = new Map(layout.nodes.map((node) => [node.id, node]));
+        svg.setAttribute('viewBox', '0 0 ' + layout.width + ' ' + layout.height);
+        svg.setAttribute('width', String(Math.round(layout.width * state.scale)));
+        svg.setAttribute('height', String(Math.round(layout.height * state.scale)));
+
+        const parts = [];
+        parts.push('<defs>');
+        parts.push('<linearGradient id="nblmBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff8df"></stop><stop offset="100%" stop-color="#edf3ff"></stop></linearGradient>');
+        parts.push('<linearGradient id="nblmRootFill" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#173662"></stop><stop offset="100%" stop-color="#395f97"></stop></linearGradient>');
+        parts.push('<filter id="nblmShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#112546" flood-opacity="0.18"></feDropShadow></filter>');
+        parts.push('</defs>');
+        parts.push('<rect width="' + layout.width + '" height="' + layout.height + '" rx="32" fill="url(#nblmBg)"></rect>');
+
+        layout.edges.forEach((edge) => {
+          const fromNode = byId.get(edge.from);
+          const toNode = byId.get(edge.to);
+          if (!fromNode || !toNode) return;
+          const startX = fromNode.x + fromNode.width;
+          const startY = fromNode.centerY;
+          const endX = toNode.x;
+          const endY = toNode.centerY;
+          const midX = startX + ((endX - startX) * 0.5);
+          parts.push('<path class="nblm-mindmap-edge" d="M ' + startX + ' ' + startY + ' C ' + midX + ' ' + startY + ', ' + midX + ' ' + endY + ', ' + endX + ' ' + endY + '"></path>');
+        });
+
+        layout.nodes.forEach((node) => {
+          const classes = ['nblm-mindmap-node'];
+          if (node.level === 0) classes.push('is-root');
+          if (state.activeId === node.id) classes.push('is-active');
+          if (state.matches.has(node.id)) classes.push('is-match');
+          const firstLineY = node.top + 26;
+          const lineMarkup = node.lines.map((line, index) => '<tspan x="' + (node.x + 18) + '" y="' + (firstLineY + (index * 18)) + '">' + esc(line) + '</tspan>').join('');
+          parts.push('<g class="' + classes.join(' ') + '" data-node-id="' + esc(node.id) + '">');
+          parts.push('<rect x="' + node.x + '" y="' + node.top + '" width="' + node.width + '" height="' + node.height + '" rx="18" ry="18" filter="url(#nblmShadow)"></rect>');
+          parts.push('<text>' + lineMarkup + '</text>');
+          if (node.hasChildren) {
+            const toggleX = node.x + node.width - 18;
+            const toggleY = node.centerY;
+            parts.push('<g class="nblm-mindmap-node__toggle">');
+            parts.push('<circle cx="' + toggleX + '" cy="' + toggleY + '" r="14"></circle>');
+            parts.push('<text x="' + toggleX + '" y="' + (toggleY + 1) + '">' + (node.expanded ? '−' : '+') + '</text>');
+            parts.push('</g>');
+          }
+          parts.push('</g>');
+        });
+
+        svg.innerHTML = parts.join('');
+      }
+
+      function scrollCanvasTo(targetLeft, targetTop, behavior = 'smooth') {
+        if (!wrap) return;
+        const maxLeft = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+        const maxTop = Math.max(0, wrap.scrollHeight - wrap.clientHeight);
+        const safeLeft = Math.max(0, Math.min(targetLeft, maxLeft));
+        const safeTop = Math.max(0, Math.min(targetTop, maxTop));
+        if (behavior === 'auto') {
+          wrap.scrollLeft = safeLeft;
+          wrap.scrollTop = safeTop;
+          return;
+        }
+        wrap.scrollTo({
+          left: safeLeft,
+          top: safeTop,
+          behavior
+        });
+      }
+
+      function applyScale(nextScale, anchorClientX, anchorClientY) {
+        if (!wrap) return;
+        const clampedScale = clampScale(nextScale);
+        const previousScale = clampScale(state.scale);
+        if (Math.abs(clampedScale - previousScale) < 0.001) return;
+        const rect = wrap.getBoundingClientRect();
+        const anchorOffsetX = typeof anchorClientX === 'number'
+          ? anchorClientX - rect.left
+          : wrap.clientWidth / 2;
+        const anchorOffsetY = typeof anchorClientY === 'number'
+          ? anchorClientY - rect.top
+          : wrap.clientHeight / 2;
+        const contentX = (wrap.scrollLeft + anchorOffsetX) / previousScale;
+        const contentY = (wrap.scrollTop + anchorOffsetY) / previousScale;
+        state.scale = clampedScale;
+        renderSvg(lastLayout || buildLayout());
+        scrollCanvasTo(
+          (contentX * clampedScale) - anchorOffsetX,
+          (contentY * clampedScale) - anchorOffsetY,
+          'auto'
+        );
+      }
+
+      function centerNode(nodeId) {
+        if (!lastLayout) return;
+        const layoutNode = lastLayout.nodes.find((node) => node.id === nodeId);
+        if (!layoutNode) return;
+        const scaledCenterX = (layoutNode.x + (layoutNode.width / 2)) * state.scale;
+        const scaledCenterY = layoutNode.centerY * state.scale;
+        scrollCanvasTo(
+          scaledCenterX - (wrap.clientWidth / 2),
+          scaledCenterY - (wrap.clientHeight / 2)
+        );
+      }
+
+      function render() {
+        updateMatches();
+        lastLayout = buildLayout();
+        outlineRoot.innerHTML = '<ul class="nblm-mindmap-outline">' + (data.tree ? renderOutlineNode(data.tree) : '') + '</ul>';
+        renderSvg(lastLayout);
+        applyOutlineSearchVisibility();
+      }
+
+      function toggleNode(nodeId) {
+        const node = nodeMap.get(nodeId);
+        if (!node || !Array.isArray(node.children) || node.children.length === 0) {
+          state.activeId = nodeId;
+          render();
+          centerNode(nodeId);
+          return;
+        }
+        if (state.expanded.has(nodeId)) {
+          state.expanded.delete(nodeId);
+        } else {
+          state.expanded.add(nodeId);
+        }
+        state.activeId = nodeId;
+        render();
+        centerNode(nodeId);
+      }
+
+      function focusNode(nodeId) {
+        ensureAncestorsExpanded(nodeId);
+        state.activeId = nodeId;
+        render();
+        centerNode(nodeId);
+      }
+
+      outlineRoot.addEventListener('click', (event) => {
+        const toggleButton = event.target.closest('[data-outline-toggle]');
+        if (toggleButton) {
+          toggleNode(toggleButton.getAttribute('data-outline-toggle'));
+          return;
+        }
+        const jumpButton = event.target.closest('[data-node-jump]');
+        if (jumpButton) {
+          focusNode(jumpButton.getAttribute('data-node-jump'));
+        }
+      });
+
+      svg.addEventListener('click', (event) => {
+        if (Date.now() < state.pointerBlockUntil) return;
+        const node = event.target.closest('[data-node-id]');
+        if (!node) return;
+        toggleNode(node.getAttribute('data-node-id'));
+      });
+
+      if (wrap) {
+        const finishDrag = (event) => {
+          if (!interaction.active) return;
+          if (event && interaction.pointerId !== null && event.pointerId !== interaction.pointerId) return;
+          if (interaction.dragging && interaction.pointerId !== null && wrap.hasPointerCapture && wrap.hasPointerCapture(interaction.pointerId)) {
+            try {
+              wrap.releasePointerCapture(interaction.pointerId);
+            } catch {}
+          }
+          interaction.active = false;
+          interaction.dragging = false;
+          interaction.pointerId = null;
+          setDraggingState(false);
+        };
+
+        wrap.addEventListener('pointerdown', (event) => {
+          if (event.pointerType === 'mouse' && event.button !== 0) return;
+          if (event.target.closest('button, input, textarea, select, a')) return;
+          interaction.active = true;
+          interaction.dragging = false;
+          interaction.pointerId = event.pointerId;
+          interaction.startX = event.clientX;
+          interaction.startY = event.clientY;
+          interaction.startLeft = wrap.scrollLeft;
+          interaction.startTop = wrap.scrollTop;
+        });
+
+        wrap.addEventListener('pointermove', (event) => {
+          if (!interaction.active || interaction.pointerId !== event.pointerId) return;
+          const deltaX = event.clientX - interaction.startX;
+          const deltaY = event.clientY - interaction.startY;
+          if (!interaction.dragging && (Math.abs(deltaX) + Math.abs(deltaY) > 4)) {
+            interaction.dragging = true;
+            state.pointerBlockUntil = Date.now() + 180;
+            if (wrap.setPointerCapture) {
+              try {
+                wrap.setPointerCapture(event.pointerId);
+              } catch {}
+            }
+            setDraggingState(true);
+          }
+          if (!interaction.dragging) return;
+          scrollCanvasTo(
+            interaction.startLeft - deltaX,
+            interaction.startTop - deltaY,
+            'auto'
+          );
+        });
+
+        wrap.addEventListener('pointerup', finishDrag);
+        wrap.addEventListener('pointercancel', finishDrag);
+        wrap.addEventListener('lostpointercapture', finishDrag);
+        wrap.addEventListener('wheel', (event) => {
+          if (!(event.ctrlKey || event.metaKey)) return;
+          event.preventDefault();
+          const delta = event.deltaY < 0 ? 0.16 : -0.16;
+          applyScale(state.scale + delta, event.clientX, event.clientY);
+        }, { passive: false });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          state.query = searchInput.value || '';
+          render();
+        });
+      }
+
+      Array.from(document.querySelectorAll('[data-zoom]')).forEach((button) => {
+        button.addEventListener('click', () => {
+          const mode = button.getAttribute('data-zoom');
+          if (mode === 'in') applyScale(state.scale + 0.16);
+          if (mode === 'out') applyScale(state.scale - 0.16);
+          if (mode === 'reset') applyScale(1);
+        });
+      });
+
+      Array.from(document.querySelectorAll('[data-graph-action]')).forEach((button) => {
+        button.addEventListener('click', () => {
+          const action = button.getAttribute('data-graph-action');
+          if (action === 'expand-all') {
+            nodeMap.forEach((node) => {
+              if (node.children && node.children.length > 0) state.expanded.add(node.id);
+            });
+          } else if (action === 'collapse-all') {
+            state.expanded.clear();
+            if (data.tree) state.expanded.add(data.tree.id);
+          } else if (action === 'center-root' && data.tree) {
+            focusNode(data.tree.id);
+            return;
+          }
+          render();
+          centerNode(state.activeId || (data.tree ? data.tree.id : ''));
+        });
+      });
+
+      indexTree(data.tree, null, []);
+      seedExpanded(data.tree, 2);
+      if (data.tree && !state.expanded.has(data.tree.id) && data.tree.children && data.tree.children.length > 0) {
+        state.expanded.add(data.tree.id);
+      }
+      render();
+      if (data.tree) centerNode(data.tree.id);
+    })();
+  </script>
+</body>
+</html>

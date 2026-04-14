@@ -1,0 +1,891 @@
+{
+  "version": 1,
+  "source": {
+    "application": "NotebookLM",
+    "artifactTitle": "Hermes Agent: Arquitectura y Autonomía de un Agente Evolutivo",
+    "exportedAt": "2026-04-13T22:09:01.377Z",
+    "pageUrl": "https://notebooklm.google.com/notebook/8a09782d-1e6b-4058-bb11-fb5facc2fe7e"
+  },
+  "rootNode": {
+    "id": "mindmap_node_0",
+    "text": "Hermes Agent<",
+    "parentId": null,
+    "level": 0,
+    "originalIndex": 0
+  },
+  "nodes": [
+    {
+      "id": "mindmap_node_0",
+      "text": "Hermes Agent<",
+      "parentId": null,
+      "level": 0,
+      "originalIndex": 0
+    },
+    {
+      "id": "mindmap_node_1",
+      "text": "Conceptos Fundamentales<",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 1
+    },
+    {
+      "id": "mindmap_node_2",
+      "text": "Mecanismos Principales<",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 2
+    },
+    {
+      "id": "mindmap_node_3",
+      "text": "Herramientas y Conectividad<",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 3
+    },
+    {
+      "id": "mindmap_node_4",
+      "text": "Configuración y Despliegue<",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 4
+    },
+    {
+      "id": "mindmap_node_5",
+      "text": "Escenarios de Uso<",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 5
+    },
+    {
+      "id": "mindmap_node_6",
+      "text": "Comparativa de Herramientas<",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 6
+    },
+    {
+      "id": "mindmap_node_7",
+      "text": "Harness Engineering automatizado",
+      "parentId": "mindmap_node_1",
+      "level": 2,
+      "originalIndex": 7
+    },
+    {
+      "id": "mindmap_node_8",
+      "text": "Agente que crece solo",
+      "parentId": "mindmap_node_1",
+      "level": 2,
+      "originalIndex": 8
+    },
+    {
+      "id": "mindmap_node_9",
+      "text": "Filosofía Open-Source (MIT)",
+      "parentId": "mindmap_node_1",
+      "level": 2,
+      "originalIndex": 9
+    },
+    {
+      "id": "mindmap_node_10",
+      "text": "Control del usuario y neutralidad",
+      "parentId": "mindmap_node_1",
+      "level": 2,
+      "originalIndex": 10
+    },
+    {
+      "id": "mindmap_node_11",
+      "text": "Ciclo de Aprendizaje<",
+      "parentId": "mindmap_node_2",
+      "level": 2,
+      "originalIndex": 11
+    },
+    {
+      "id": "mindmap_node_12",
+      "text": "Memoria de Tres Capas<",
+      "parentId": "mindmap_node_2",
+      "level": 2,
+      "originalIndex": 12
+    },
+    {
+      "id": "mindmap_node_13",
+      "text": "Sistema de Skills<",
+      "parentId": "mindmap_node_2",
+      "level": 2,
+      "originalIndex": 13
+    },
+    {
+      "id": "mindmap_node_14",
+      "text": "Herramientas Nativas<",
+      "parentId": "mindmap_node_3",
+      "level": 2,
+      "originalIndex": 14
+    },
+    {
+      "id": "mindmap_node_15",
+      "text": "Protocolo MCP<",
+      "parentId": "mindmap_node_3",
+      "level": 2,
+      "originalIndex": 15
+    },
+    {
+      "id": "mindmap_node_16",
+      "text": "Orquestación Multi-Agente<",
+      "parentId": "mindmap_node_3",
+      "level": 2,
+      "originalIndex": 16
+    },
+    {
+      "id": "mindmap_node_17",
+      "text": "Opciones de Instalación<",
+      "parentId": "mindmap_node_4",
+      "level": 2,
+      "originalIndex": 17
+    },
+    {
+      "id": "mindmap_node_18",
+      "text": "Acceso Multi-plataforma<",
+      "parentId": "mindmap_node_4",
+      "level": 2,
+      "originalIndex": 18
+    },
+    {
+      "id": "mindmap_node_19",
+      "text": "Asistente de conocimiento personal",
+      "parentId": "mindmap_node_5",
+      "level": 2,
+      "originalIndex": 19
+    },
+    {
+      "id": "mindmap_node_20",
+      "text": "Automatización de desarrollo (CI/CD)",
+      "parentId": "mindmap_node_5",
+      "level": 2,
+      "originalIndex": 20
+    },
+    {
+      "id": "mindmap_node_21",
+      "text": "Creación de contenido en serie",
+      "parentId": "mindmap_node_5",
+      "level": 2,
+      "originalIndex": 21
+    },
+    {
+      "id": "mindmap_node_22",
+      "text": "Revisiones de código automáticas",
+      "parentId": "mindmap_node_5",
+      "level": 2,
+      "originalIndex": 22
+    },
+    {
+      "id": "mindmap_node_23",
+      "text": "Claude Code: Programación interactiva",
+      "parentId": "mindmap_node_6",
+      "level": 2,
+      "originalIndex": 23
+    },
+    {
+      "id": "mindmap_node_24",
+      "text": "OpenClaw: Configuración transparente",
+      "parentId": "mindmap_node_6",
+      "level": 2,
+      "originalIndex": 24
+    },
+    {
+      "id": "mindmap_node_25",
+      "text": "Hermes: Autonomía y auto-evolución",
+      "parentId": "mindmap_node_6",
+      "level": 2,
+      "originalIndex": 25
+    },
+    {
+      "id": "mindmap_node_26",
+      "text": "Curación de memoria",
+      "parentId": "mindmap_node_11",
+      "level": 3,
+      "originalIndex": 26
+    },
+    {
+      "id": "mindmap_node_27",
+      "text": "Creación autónoma de Skills",
+      "parentId": "mindmap_node_11",
+      "level": 3,
+      "originalIndex": 27
+    },
+    {
+      "id": "mindmap_node_28",
+      "text": "Auto-mejora continua",
+      "parentId": "mindmap_node_11",
+      "level": 3,
+      "originalIndex": 28
+    },
+    {
+      "id": "mindmap_node_29",
+      "text": "Modelado del usuario (Honcho)",
+      "parentId": "mindmap_node_11",
+      "level": 3,
+      "originalIndex": 29
+    },
+    {
+      "id": "mindmap_node_30",
+      "text": "Sesión (Episódica - SQLite/FTS5)",
+      "parentId": "mindmap_node_12",
+      "level": 3,
+      "originalIndex": 30
+    },
+    {
+      "id": "mindmap_node_31",
+      "text": "Persistente (Semántica - Perfil)",
+      "parentId": "mindmap_node_12",
+      "level": 3,
+      "originalIndex": 31
+    },
+    {
+      "id": "mindmap_node_32",
+      "text": "Skills (Procedimental - Métodos)",
+      "parentId": "mindmap_node_12",
+      "level": 3,
+      "originalIndex": 32
+    },
+    {
+      "id": "mindmap_node_33",
+      "text": "Archivos Markdown (.md)",
+      "parentId": "mindmap_node_13",
+      "level": 3,
+      "originalIndex": 33
+    },
+    {
+      "id": "mindmap_node_34",
+      "text": "Estándar agentskills.io",
+      "parentId": "mindmap_node_13",
+      "level": 3,
+      "originalIndex": 34
+    },
+    {
+      "id": "mindmap_node_35",
+      "text": "Skills Hub comunitario",
+      "parentId": "mindmap_node_13",
+      "level": 3,
+      "originalIndex": 35
+    },
+    {
+      "id": "mindmap_node_36",
+      "text": "Ejecución (Terminal/Código)",
+      "parentId": "mindmap_node_14",
+      "level": 3,
+      "originalIndex": 36
+    },
+    {
+      "id": "mindmap_node_37",
+      "text": "Información (Navegador/Búsqueda)",
+      "parentId": "mindmap_node_14",
+      "level": 3,
+      "originalIndex": 37
+    },
+    {
+      "id": "mindmap_node_38",
+      "text": "Media (Visión/TTS)",
+      "parentId": "mindmap_node_14",
+      "level": 3,
+      "originalIndex": 38
+    },
+    {
+      "id": "mindmap_node_39",
+      "text": "Conexión a 6,000+ Apps",
+      "parentId": "mindmap_node_15",
+      "level": 3,
+      "originalIndex": 39
+    },
+    {
+      "id": "mindmap_node_40",
+      "text": "Integración con GitHub y BD",
+      "parentId": "mindmap_node_15",
+      "level": 3,
+      "originalIndex": 40
+    },
+    {
+      "id": "mindmap_node_41",
+      "text": "Modos stdio y HTTP",
+      "parentId": "mindmap_node_15",
+      "level": 3,
+      "originalIndex": 41
+    },
+    {
+      "id": "mindmap_node_42",
+      "text": "Delegación de tareas",
+      "parentId": "mindmap_node_16",
+      "level": 3,
+      "originalIndex": 42
+    },
+    {
+      "id": "mindmap_node_43",
+      "text": "Máximo 3 sub-agentes concurrentes",
+      "parentId": "mindmap_node_16",
+      "level": 3,
+      "originalIndex": 43
+    },
+    {
+      "id": "mindmap_node_44",
+      "text": "Aislamiento de contexto",
+      "parentId": "mindmap_node_16",
+      "level": 3,
+      "originalIndex": 44
+    },
+    {
+      "id": "mindmap_node_45",
+      "text": "Local (Script un solo paso)",
+      "parentId": "mindmap_node_17",
+      "level": 3,
+      "originalIndex": 45
+    },
+    {
+      "id": "mindmap_node_46",
+      "text": "Docker (Aislamiento)",
+      "parentId": "mindmap_node_17",
+      "level": 3,
+      "originalIndex": 46
+    },
+    {
+      "id": "mindmap_node_47",
+      "text": "VPS $5 (Disponibilidad 24/7)",
+      "parentId": "mindmap_node_17",
+      "level": 3,
+      "originalIndex": 47
+    },
+    {
+      "id": "mindmap_node_48",
+      "text": "Messaging Gateway",
+      "parentId": "mindmap_node_18",
+      "level": 3,
+      "originalIndex": 48
+    },
+    {
+      "id": "mindmap_node_49",
+      "text": "Telegram (Bot personal)",
+      "parentId": "mindmap_node_18",
+      "level": 3,
+      "originalIndex": 49
+    },
+    {
+      "id": "mindmap_node_50",
+      "text": "Discord y Slack (Equipos)",
+      "parentId": "mindmap_node_18",
+      "level": 3,
+      "originalIndex": 50
+    },
+    {
+      "id": "mindmap_node_51",
+      "text": "Hermes Agent",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 51
+    },
+    {
+      "id": "mindmap_node_52",
+      "text": "Conceptos Fundamentales",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 52
+    },
+    {
+      "id": "mindmap_node_53",
+      "text": "Mecanismos Principales",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 53
+    },
+    {
+      "id": "mindmap_node_54",
+      "text": "Herramientas y Conectividad",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 54
+    },
+    {
+      "id": "mindmap_node_55",
+      "text": "Configuración y Despliegue",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 55
+    },
+    {
+      "id": "mindmap_node_56",
+      "text": "Escenarios de Uso",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 56
+    },
+    {
+      "id": "mindmap_node_57",
+      "text": "Comparativa de Herramientas",
+      "parentId": "mindmap_node_0",
+      "level": 1,
+      "originalIndex": 57
+    },
+    {
+      "id": "mindmap_node_58",
+      "text": "Ciclo de Aprendizaje",
+      "parentId": "mindmap_node_1",
+      "level": 2,
+      "originalIndex": 58
+    },
+    {
+      "id": "mindmap_node_59",
+      "text": "Memoria de Tres Capas",
+      "parentId": "mindmap_node_2",
+      "level": 2,
+      "originalIndex": 59
+    },
+    {
+      "id": "mindmap_node_60",
+      "text": "Sistema de Skills",
+      "parentId": "mindmap_node_2",
+      "level": 2,
+      "originalIndex": 60
+    },
+    {
+      "id": "mindmap_node_61",
+      "text": "Herramientas Nativas",
+      "parentId": "mindmap_node_3",
+      "level": 2,
+      "originalIndex": 61
+    },
+    {
+      "id": "mindmap_node_62",
+      "text": "Protocolo MCP",
+      "parentId": "mindmap_node_3",
+      "level": 2,
+      "originalIndex": 62
+    },
+    {
+      "id": "mindmap_node_63",
+      "text": "Orquestación Multi-Agente",
+      "parentId": "mindmap_node_3",
+      "level": 2,
+      "originalIndex": 63
+    },
+    {
+      "id": "mindmap_node_64",
+      "text": "Opciones de Instalación",
+      "parentId": "mindmap_node_4",
+      "level": 2,
+      "originalIndex": 64
+    },
+    {
+      "id": "mindmap_node_65",
+      "text": "Acceso Multi-plataforma",
+      "parentId": "mindmap_node_4",
+      "level": 2,
+      "originalIndex": 65
+    }
+  ],
+  "tree": {
+    "id": "mindmap_node_0",
+    "text": "Hermes Agent<",
+    "level": 0,
+    "children": [
+      {
+        "id": "mindmap_node_1",
+        "text": "Conceptos Fundamentales<",
+        "level": 1,
+        "children": [
+          {
+            "id": "mindmap_node_7",
+            "text": "Harness Engineering automatizado",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_8",
+            "text": "Agente que crece solo",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_9",
+            "text": "Filosofía Open-Source (MIT)",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_10",
+            "text": "Control del usuario y neutralidad",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_58",
+            "text": "Ciclo de Aprendizaje",
+            "level": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "mindmap_node_2",
+        "text": "Mecanismos Principales<",
+        "level": 1,
+        "children": [
+          {
+            "id": "mindmap_node_11",
+            "text": "Ciclo de Aprendizaje<",
+            "level": 2,
+            "children": [
+              {
+                "id": "mindmap_node_26",
+                "text": "Curación de memoria",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_27",
+                "text": "Creación autónoma de Skills",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_28",
+                "text": "Auto-mejora continua",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_29",
+                "text": "Modelado del usuario (Honcho)",
+                "level": 3,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "mindmap_node_12",
+            "text": "Memoria de Tres Capas<",
+            "level": 2,
+            "children": [
+              {
+                "id": "mindmap_node_30",
+                "text": "Sesión (Episódica - SQLite/FTS5)",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_31",
+                "text": "Persistente (Semántica - Perfil)",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_32",
+                "text": "Skills (Procedimental - Métodos)",
+                "level": 3,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "mindmap_node_13",
+            "text": "Sistema de Skills<",
+            "level": 2,
+            "children": [
+              {
+                "id": "mindmap_node_33",
+                "text": "Archivos Markdown (.md)",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_34",
+                "text": "Estándar agentskills.io",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_35",
+                "text": "Skills Hub comunitario",
+                "level": 3,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "mindmap_node_59",
+            "text": "Memoria de Tres Capas",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_60",
+            "text": "Sistema de Skills",
+            "level": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "mindmap_node_3",
+        "text": "Herramientas y Conectividad<",
+        "level": 1,
+        "children": [
+          {
+            "id": "mindmap_node_14",
+            "text": "Herramientas Nativas<",
+            "level": 2,
+            "children": [
+              {
+                "id": "mindmap_node_36",
+                "text": "Ejecución (Terminal/Código)",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_37",
+                "text": "Información (Navegador/Búsqueda)",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_38",
+                "text": "Media (Visión/TTS)",
+                "level": 3,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "mindmap_node_15",
+            "text": "Protocolo MCP<",
+            "level": 2,
+            "children": [
+              {
+                "id": "mindmap_node_39",
+                "text": "Conexión a 6,000+ Apps",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_40",
+                "text": "Integración con GitHub y BD",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_41",
+                "text": "Modos stdio y HTTP",
+                "level": 3,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "mindmap_node_16",
+            "text": "Orquestación Multi-Agente<",
+            "level": 2,
+            "children": [
+              {
+                "id": "mindmap_node_42",
+                "text": "Delegación de tareas",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_43",
+                "text": "Máximo 3 sub-agentes concurrentes",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_44",
+                "text": "Aislamiento de contexto",
+                "level": 3,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "mindmap_node_61",
+            "text": "Herramientas Nativas",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_62",
+            "text": "Protocolo MCP",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_63",
+            "text": "Orquestación Multi-Agente",
+            "level": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "mindmap_node_4",
+        "text": "Configuración y Despliegue<",
+        "level": 1,
+        "children": [
+          {
+            "id": "mindmap_node_17",
+            "text": "Opciones de Instalación<",
+            "level": 2,
+            "children": [
+              {
+                "id": "mindmap_node_45",
+                "text": "Local (Script un solo paso)",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_46",
+                "text": "Docker (Aislamiento)",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_47",
+                "text": "VPS $5 (Disponibilidad 24/7)",
+                "level": 3,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "mindmap_node_18",
+            "text": "Acceso Multi-plataforma<",
+            "level": 2,
+            "children": [
+              {
+                "id": "mindmap_node_48",
+                "text": "Messaging Gateway",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_49",
+                "text": "Telegram (Bot personal)",
+                "level": 3,
+                "children": []
+              },
+              {
+                "id": "mindmap_node_50",
+                "text": "Discord y Slack (Equipos)",
+                "level": 3,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "mindmap_node_64",
+            "text": "Opciones de Instalación",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_65",
+            "text": "Acceso Multi-plataforma",
+            "level": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "mindmap_node_5",
+        "text": "Escenarios de Uso<",
+        "level": 1,
+        "children": [
+          {
+            "id": "mindmap_node_19",
+            "text": "Asistente de conocimiento personal",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_20",
+            "text": "Automatización de desarrollo (CI/CD)",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_21",
+            "text": "Creación de contenido en serie",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_22",
+            "text": "Revisiones de código automáticas",
+            "level": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "mindmap_node_6",
+        "text": "Comparativa de Herramientas<",
+        "level": 1,
+        "children": [
+          {
+            "id": "mindmap_node_23",
+            "text": "Claude Code: Programación interactiva",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_24",
+            "text": "OpenClaw: Configuración transparente",
+            "level": 2,
+            "children": []
+          },
+          {
+            "id": "mindmap_node_25",
+            "text": "Hermes: Autonomía y auto-evolución",
+            "level": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "mindmap_node_51",
+        "text": "Hermes Agent",
+        "level": 1,
+        "children": []
+      },
+      {
+        "id": "mindmap_node_52",
+        "text": "Conceptos Fundamentales",
+        "level": 1,
+        "children": []
+      },
+      {
+        "id": "mindmap_node_53",
+        "text": "Mecanismos Principales",
+        "level": 1,
+        "children": []
+      },
+      {
+        "id": "mindmap_node_54",
+        "text": "Herramientas y Conectividad",
+        "level": 1,
+        "children": []
+      },
+      {
+        "id": "mindmap_node_55",
+        "text": "Configuración y Despliegue",
+        "level": 1,
+        "children": []
+      },
+      {
+        "id": "mindmap_node_56",
+        "text": "Escenarios de Uso",
+        "level": 1,
+        "children": []
+      },
+      {
+        "id": "mindmap_node_57",
+        "text": "Comparativa de Herramientas",
+        "level": 1,
+        "children": []
+      }
+    ]
+  }
+}

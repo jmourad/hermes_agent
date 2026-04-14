@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Hermes Agent: Guía Completa de Ingeniería de Harness Automatizada</title>
+    <style>
+body.nblm-export-document {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(255, 225, 129, 0.35), transparent 34%),
+    linear-gradient(180deg, #f8f4eb 0%, #eef3fb 100%);
+  color: #162137;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.nblm-export-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 42px 56px;
+}
+
+.nblm-export-shell__header {
+  background: linear-gradient(135deg, #fff7da 0%, #fff3cb 42%, #e9f0ff 100%);
+  border: 1px solid #e4d08d;
+  border-radius: 28px;
+  padding: 30px 32px;
+  margin-bottom: 22px;
+  box-shadow: 0 18px 46px rgba(16, 32, 61, 0.08);
+}
+
+.nblm-export-shell__eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 221, 0, 0.18);
+  color: #7a5200;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-shell__header h1 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+.nblm-export-shell__subtitle,
+.nblm-export-shell__meta {
+  color: #4b5b76;
+  font-size: 14px;
+}
+
+.nblm-export-shell__meta {
+  margin-top: 8px;
+}
+
+.nblm-export-content {
+  display: grid;
+  gap: 18px;
+}
+
+.nblm-export-overview-card,
+.nblm-export-section-card,
+.nblm-export-summary-card,
+.nblm-export-note-card,
+.nblm-export-message {
+  background: #ffffff;
+  border: 1px solid #dde4ef;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(16, 32, 61, 0.07);
+}
+
+.nblm-export-overview-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+  gap: 22px;
+  padding: 24px;
+}
+
+.nblm-export-overview-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #eef3ff;
+  color: #294f86;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-overview-text {
+  margin: 0 0 18px;
+  color: #41516c;
+  font-size: 15px;
+}
+
+.nblm-export-anchor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.nblm-export-anchor,
+.nblm-export-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nblm-export-anchor {
+  background: #f2f5fb;
+  color: #31537d;
+}
+
+.nblm-export-link-btn {
+  background: #173662;
+  color: #ffffff;
+  width: fit-content;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.nblm-export-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nblm-export-metric-card {
+  min-height: 104px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fbfdff 0%, #eef4ff 100%);
+  border: 1px solid #dbe5f2;
+}
+
+.nblm-export-metric-card__value {
+  margin-bottom: 8px;
+  color: #173662;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nblm-export-metric-card__label {
+  color: #52627b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nblm-export-summary-card {
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.nblm-export-summary-card header {
+  padding: 14px 18px;
+  background: #d8e9ff;
+  color: #20426c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-summary-card__body {
+  padding: 18px 20px 20px;
+}
+
+.nblm-export-section-card {
+  padding: 22px;
+}
+
+.nblm-export-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.nblm-export-section-head h2 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.nblm-export-section-head p {
+  margin: 0;
+  color: #53637c;
+}
+
+.nblm-export-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #21426b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nblm-export-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.nblm-export-mini-card {
+  min-width: 0;
+  padding: 16px 16px 18px;
+  border-radius: 18px;
+  background: #f9fbff;
+  border: 1px solid #dde7f4;
+}
+
+.nblm-export-mini-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.nblm-export-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #28496f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nblm-export-pill.is-active {
+  background: #e6f4ea;
+  color: #19683a;
+}
+
+.nblm-export-pill.is-muted {
+  background: #eef2f7;
+  color: #5c697b;
+}
+
+.nblm-export-mini-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.nblm-export-mini-card p {
+  margin: 10px 0 0;
+  color: #5b6981;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.nblm-export-empty-state {
+  padding: 18px;
+  border-radius: 18px;
+  background: #f5f7fb;
+  color: #5b6981;
+  border: 1px dashed #ccd8e7;
+}
+
+.nblm-export-conversation-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.nblm-export-message {
+  padding: 18px 20px 20px;
+}
+
+.nblm-export-message__header {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nblm-export-message.is-user .nblm-export-message__header {
+  color: #0d652d;
+}
+
+.nblm-export-message.is-assistant .nblm-export-message__header {
+  color: #355b8c;
+}
+
+.nblm-export-date-separator {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.nblm-export-date-separator span {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #516073;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nblm-export-note-card {
+  overflow: hidden;
+}
+
+.nblm-export-note-card__header {
+  padding: 16px 20px 0;
+}
+
+.nblm-export-note-card__header h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+}
+
+.nblm-export-note-card__body {
+  padding: 16px 20px 22px;
+}
+
+.nblm-export-document p,
+.nblm-export-document li {
+  line-height: 1.7;
+}
+
+.nblm-export-document ul,
+.nblm-export-document ol {
+  padding-left: 24px;
+}
+
+.nblm-export-document table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nblm-export-document th,
+.nblm-export-document td {
+  border: 1px solid #d6deea;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.nblm-export-document th {
+  background: #f2f6fc;
+  color: #173662;
+}
+
+.nblm-export-document img {
+  max-width: 100%;
+}
+
+.nblm-export-document labs-tailwind-doc-viewer,
+.nblm-export-document element-list-renderer,
+.nblm-export-document labs-tailwind-structural-element-view-v2,
+.nblm-export-document report-viewer,
+.nblm-export-document table-viewer {
+  display: block;
+}
+
+.nblm-export-document .paragraph {
+  margin: 0 0 16px;
+  color: #273852;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.nblm-export-document .table-paragraph {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nblm-export-document .paragraph.heading1 {
+  margin: 0 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #10213a;
+}
+
+.nblm-export-document .paragraph.heading2,
+.nblm-export-document .paragraph.heading3 {
+  margin: 28px 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #173662;
+}
+
+.nblm-export-document .paragraph.blockquote {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border-left: 4px solid #d4a63f;
+  border-radius: 14px;
+  background: #fff8e7;
+  color: #654f18;
+  font-style: italic;
+}
+
+.nblm-export-document li.paragraph {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 860px) {
+  .nblm-export-shell {
+    padding: 22px 18px 34px;
+  }
+
+  .nblm-export-overview-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nblm-export-metric-grid,
+  .nblm-export-list-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nblm-export-section-head {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body class="nblm-export-document">
+    <main class="nblm-export-shell">
+        <header class="nblm-export-shell__header">
+            <div class="nblm-export-shell__eyebrow">NBLM Toolkit for NotebookLM</div>
+            <h1>Hermes Agent: Guía Completa de Ingeniería de Harness Automatizada</h1>
+            <div class="nblm-export-shell__subtitle">Briefing del cuaderno</div>
+            <div class="nblm-export-shell__meta">Exportado el 4/14/2026, 12:08:52 AM</div>
+        </header>
+        
+        <section class="nblm-export-summary-card" id="summary">
+            <header>
+                <span>Resumen</span>
+            </header>
+            <div class="nblm-export-summary-card__body"><p>Estas fuentes detallan el funcionamiento de <strong>Hermes Agent</strong>, un motor de IA <strong>autónomo y de código abierto</strong> diseñado para operar permanentemente en segundo plano. A diferencia de <strong>Claude Code</strong>, orientado a la programación interactiva, o <strong>OpenClaw</strong>, que prioriza el control mediante configuraciones manuales, <strong>Hermes</strong> destaca por su capacidad de <strong>autoaprendizaje y mejora continua</strong>. El sistema utiliza un <strong>bucle de aprendizaje</strong> para destilar tareas complejas en "habilidades" reutilizables que evolucionan según la retroalimentación del usuario. Además, ofrece una <strong>pasarela multiplataforma</strong> que permite interactuar con el mismo "cerebro" desde terminales, Telegram o Slack de forma sincronizada. Gracias al estándar <strong>agentskills.io</strong>, estas capacidades son portables entre diferentes herramientas del ecosistema. En conjunto, los textos presentan a <strong>Hermes</strong> como una solución de <strong>bajo costo y alta autonomía</strong> para la gestión de conocimientos y tareas automatizadas.</p></div>
+        </section>
+        <section class="nblm-export-content">
+            
+    <section class="nblm-export-overview-card">
+        <div class="nblm-export-overview-copy">
+            <div class="nblm-export-overview-eyebrow">Briefing de NotebookLM</div>
+            <p class="nblm-export-overview-text">Fotografia del cuaderno visible en el momento de exportar. La pagina reutiliza las salidas de NotebookLM en lugar de reconstruir la investigacion fuera del cuaderno.</p>
+            <div class="nblm-export-anchor-row">
+                <a class="nblm-export-anchor" href="#summary">Resumen</a><a class="nblm-export-anchor" href="#sources">Fuentes</a><a class="nblm-export-anchor" href="#artifacts">Artefactos de Studio</a><a class="nblm-export-anchor" href="#notes">Notas guardadas</a><a class="nblm-export-anchor" href="#conversation">Conversacion</a>
+            </div>
+            <a class="nblm-export-link-btn" href="https://notebooklm.google.com/notebook/8a09782d-1e6b-4058-bb11-fb5facc2fe7e" target="_blank" rel="noopener noreferrer">Abrir cuaderno en NotebookLM</a>
+        </div>
+        <div class="nblm-export-metric-grid">
+            
+    <article class="nblm-export-metric-card">
+        <div class="nblm-export-metric-card__value">18</div>
+        <div class="nblm-export-metric-card__label">Fuentes visibles</div>
+    </article>
+    <article class="nblm-export-metric-card">
+        <div class="nblm-export-metric-card__value">18</div>
+        <div class="nblm-export-metric-card__label">Fuentes en uso</div>
+    </article>
+    <article class="nblm-export-metric-card">
+        <div class="nblm-export-metric-card__value">74</div>
+        <div class="nblm-export-metric-card__label">Artefactos de Studio</div>
+    </article>
+    <article class="nblm-export-metric-card">
+        <div class="nblm-export-metric-card__value">0</div>
+        <div class="nblm-export-metric-card__label">Notas guardadas</div>
+    </article>
+    <article class="nblm-export-metric-card">
+        <div class="nblm-export-metric-card__value">0</div>
+        <div class="nblm-export-metric-card__label">Preguntas</div>
+    </article>
+    <article class="nblm-export-metric-card">
+        <div class="nblm-export-metric-card__value">0</div>
+        <div class="nblm-export-metric-card__label">Respuestas</div>
+    </article>
+        </div>
+    </section>
+    <section class="nblm-export-section-card" id="sources">
+        <div class="nblm-export-section-head">
+            <div>
+                <h2>Fuentes</h2>
+                <p>Instantanea del panel de fuentes visible, incluyendo si cada fuente estaba activa cuando se exporto el briefing.</p>
+            </div>
+            <span class="nblm-export-count-badge">18</span>
+        </div>
+        <div class="nblm-export-list-grid">
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>1-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [1-4].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>10-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [43-47].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>11-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [48-52].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>12-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [53-55].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>13-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [56-58].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>14-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [59-61].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>15-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [62-65].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>16-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [66-70].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>17-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [71-74].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>2-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [5-8].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>3-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [9-13].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>4-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [14-18].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>5-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [19-23].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>6-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [24-28].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>7-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [29-33].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>8-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [34-37].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>9-Formateado-por-titulo-Hermes-Agent-The-Complete-Guide-v260407 conv [38-42].pdf</h3>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">PDF</span>
+            <span class="nblm-export-pill is-active">Incluida</span>
+        </div>
+        <h3>Hermes-Agent-The-Complete-Guide-v260407.pdf</h3>
+    </article></div>
+    </section>
+    <section class="nblm-export-section-card" id="artifacts">
+        <div class="nblm-export-section-head">
+            <div>
+                <h2>Artefactos de Studio</h2>
+                <p>Artefactos ya generados dentro de NotebookLM Studio, conservados como catalogo para no duplicar el flujo en otra parte.</p>
+            </div>
+            <span class="nblm-export-count-badge">74</span>
+        </div>
+        <div class="nblm-export-list-grid">
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>17-Las Riendas que Crecen Solas: ¿Hasta dónde puede llegar la IA que se mejora a sí misma?</h3>
+        <p>Blog Post · 1 fuente · Hace 1 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>16-Más allá de la competencia: Por qué el futuro de la IA no es elegir una herramienta, sino crear un equipo de "caballos" digitales</h3>
+        <p>Blog Post · 1 fuente · Hace 1 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>15-¿Por qué tres agentes son mejores que uno? El arte de la orquestación paralela en Hermes</h3>
+        <p>Blog Post · 1 fuente · Hace 1 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>14-Más allá del "Prompt": Cómo Hermes está convirtiendo a la IA en tu editor personal evolutivo</h3>
+        <p>Blog Post · 1 fuente · Hace 1 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>13-¿Tu código se revisa mientras duermes? Cómo la dupla Claude-Hermes está redefiniendo el flujo de trabajo dev</h3>
+        <p>Blog Post · 1 fuente · Hace 1 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>12-¿Tu IA tiene amnesia? Por qué la "Memoria de Sesión Cruzada" es el futuro de la productividad</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>11-El "Puerto USB" de la Inteligencia Artificial: Cómo el Protocolo MCP está Revolucionando la Conectividad de los Agentes</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>10-Más allá del código: Cómo personalizar a Hermes con Skills de lenguaje natural</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>9-Hermes: El Agente de IA que tiene "un solo cerebro" pero vive en todas tus apps</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>8-Tu IA no debería venir con manual: Cómo Hermes redefine la autonomía del agente</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>7-Tu propio asistente de IA 24/7 por el precio de un café: La revolución de Hermes Agent</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>6-Más allá del Chat: 5 Capacidades de Hermes que Cambiarán tu Forma de Ver los Agentes de IA</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>5-Más allá de los comandos: Cómo Hermes está creando una IA que aprende de ti (y por sí sola)</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>4-De "memoria de pez" a viejo amigo: Cómo la arquitectura de tres capas de Hermes Agent está cambiando nuestra relación con la IA</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>3-El Agente que Aprende: Por qué Hermes Agent es el fin de la Inteligencia Artificial Estática</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>2-Hermes Agent: El Agente de IA que Aprende Solo (y por qué GitHub está Obsesionado con Él)</h3>
+        <p>Blog Post · 1 fuente · Hace 2 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Report</span>
+        </div>
+        <h3>1-Más allá del "Lobster": Por qué Hermes Agent es el primer paso hacia la IA que se construye a sí misma</h3>
+        <p>Blog Post · 1 fuente · Hace 3 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>17-Arquitectura de agentes autónomos inteligentes</h3>
+        <p>1 fuente · Hace 3 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>17-Hermes Architectural Review</h3>
+        <p>1 fuente · Hace 3 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>17-Hermes: Límites del Auto-Mejora</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 3 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>16-Arquitectura de Agentes de IA</h3>
+        <p>1 fuente · Hace 6 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>16-Ecosistemas IA Multi-Agente</h3>
+        <p>1 fuente · Hace 6 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>16-Hermes, OpenClaw y Claude Code</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 6 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>15-Arquitectura de Ejecución Multi-Agente</h3>
+        <p>1 fuente · Hace 6 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>15-Multi-Agent Architecture Blueprints</h3>
+        <p>1 fuente · Hace 6 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>15-Hermes: Orquestación Avanzada</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 6 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>14-Arquitectura evolutiva de agentes IA</h3>
+        <p>1 fuente · Hace 7 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>14-Stateful Agent Architecture</h3>
+        <p>1 fuente · Hace 7 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>14-Hermes: Arq. de Aprendizaje</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 7 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>13-Arquitectura DevOps Agente Hermes</h3>
+        <p>1 fuente · Hace 8 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>13-Autonomous Multi-Agent CI/CD</h3>
+        <p>1 fuente · Hace 8 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>13-Hermes: Arquitectura Autónoma</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 8 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>12-Arquitectura de Memoria para IA</h3>
+        <p>1 fuente · Hace 9 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>12-Hermes Agent Architecture</h3>
+        <p>1 fuente · Hace 9 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>12-Hermes: Memoria Multi-Sesión</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 9 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>11-Guía técnica de integración MCP</h3>
+        <p>1 fuente · Hace 10 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>11-Arquitectura de Hermes: Dominando Herramientas con MCP</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 10 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>11-Hermes MCP Architecture Blueprint</h3>
+        <p>1 fuente · Hace 10 h</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>10-Arquitectura de agentes autónomos</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>10-Hermes Autonomous Architecture</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>10-Hermes: Agente Auto-mejorable</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>9-Arquitectura de Acceso Multiplataforma Unificada</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>9-Hermes Agent Architecture</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>9-Agente Hermes: Multi-Plataforma</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>8-Arquitectura de Aprendizaje del Agente</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>8-Hermes Agent Technical Architecture</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>8-Deconstruyendo a Hermes</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>7-Arquitectura de Despliegue Hermes</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>7-Hermes Agent Architecture</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>7-Hermes: Instalar y Configurar</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>6-Arquitectura de un Agente Inteligente</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>6-Hermes System Architecture</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>6-Hermes: Agente Autónomo</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>5-Arquitectura de habilidades auto-evolutivas</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>5-Hermes Agent Skill Anatomy</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>5-Hermes: Skills Evolutivas</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>4-Arquitectura de memoria para agentes</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>4-Hermes Memory Architecture</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>4-Hermes: Memoria Profunda</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>3-Arquitectura de auto-perfeccionamiento continuo</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>3-Hermes Learning Architecture</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>3-Agente Hermes: Aprendizaje</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>2-Arquitectura del Agente Hermes</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>2-Hermes Technical Blueprint</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>2-Análisis de Hermes Agent</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>00-Hermes Agent Architecture</h3>
+        <p>18 fuentes · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>1-Agente Hermes: Ingeniería de Entornos</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>1-Hermes: Arq. de Auto-Mejora</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>1-Hermes Autonomous Architecture</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Video</span>
+        </div>
+        <h3>0-Agente Hermes: Análisis Técnico</h3>
+        <p>Vídeo explicativo · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Audio</span>
+        </div>
+        <h3>0-La arquitectura evolutiva de Hermes Agent</h3>
+        <p>Información detallada · 1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Presentation</span>
+        </div>
+        <h3>0-Hermes Living Blueprint</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Infographic</span>
+        </div>
+        <h3>0-Guía técnica de agente autónomo</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article>
+    <article class="nblm-export-mini-card">
+        <div class="nblm-export-mini-card__meta">
+            <span class="nblm-export-pill">Mindmap</span>
+        </div>
+        <h3>Hermes Agent: Arquitectura y Autonomía de un Agente Evolutivo</h3>
+        <p>1 fuente · Hace 1 día</p>
+    </article></div>
+    </section>
+    <section class="nblm-export-section-card" id="notes">
+        <div class="nblm-export-section-head">
+            <div>
+                <h2>Notas guardadas</h2>
+                <p>Las notas guardadas funcionan como capa curada entre el chat exploratorio y los artefactos finales del briefing.</p>
+            </div>
+            <span class="nblm-export-count-badge">0</span>
+        </div>
+        <div class="nblm-export-empty-state">Ahora mismo no hay notas guardadas visibles en Studio.</div>
+    </section>
+    <section class="nblm-export-section-card" id="conversation">
+        <div class="nblm-export-section-head">
+            <div>
+                <h2>Conversacion</h2>
+                <p>Transcripcion visible del chat capturada al exportar, preservando el intercambio de trabajo con NotebookLM.</p>
+            </div>
+            <span class="nblm-export-count-badge">0</span>
+        </div>
+        <div class="nblm-export-conversation-stack">
+            <div class="nblm-export-empty-state">No hay contenido visible del cuaderno para exportar.</div>
+        </div>
+    </section>
+        </section>
+    </main>
+</body>
+</html>
